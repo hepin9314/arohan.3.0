@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration – आरोहण 3.0</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: #0b0718;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #140d2b;
+      border: 1px solid #352766;
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .badge {
+      font-size: 12px;
+      color: #f6b84c;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 6px 0 4px;
+      font-size: 28px;
+    }
+    .sub {
+      color: #b7aed6;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #3b2d70;
+      background: #0b0718;
+      color: #ffffff;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #f6b84c;
+      color: #120b24;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(66, 214, 146, 0.14);
+      border: 1px solid rgba(66, 214, 146, 0.5);
+      color: #b8f7d9;
+      display: none;
+      font-size: 14px;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 16px;
+      color: #cbbff2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Selected Game</div>
+    <h1 id="gameTitle">Event Registration</h1>
+    <div class="sub">M.A.B. College, Katargam, Surat</div>
+
+    <form id="regForm">
+      <input type="hidden" id="gameInput" name="game" />
+
+      <div class="field">
+        <label for="name">Name (નામ)</label>
+        <input id="name" name="name" type="text" required placeholder="તમારું નામ લખો" />
+      </div>
+
+      <div class="field">
+        <label for="fatherName">Father's Name (પિતાનું નામ)</label>
+        <input id="fatherName" name="fatherName" type="text" required placeholder="પિતાનું નામ લખો" />
+      </div>
+
+      <div class="field">
+        <label for="surname">Surname (અટક)</label>
+        <input id="surname" name="surname" type="text" required placeholder="અટક લખો" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email ID (ઈમેલ આઈડી)</label>
+        <input id="email" name="email" type="email" required placeholder="name@example.com" />
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number (ફોન નંબર)</label>
+        <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" required placeholder="10 અંકનો મોબાઈલ નંબર" />
+      </div>
+
+      <div class="field">
+        <label for="course">Course (તમે કયો કોર્સ કરો છો?)</label>
+        <select id="course" name="course" required>
+          <option value="">-- Course પસંદ કરો --</option>
+          <option value="BCA">BCA</option>
+          <option value="BBA">BBA</option>
+          <option value="B.Com">B.Com</option>
+          <option value="B.Sc">B.Sc</option>
+          <option value="BA">BA</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+
+    <div class="msg" id="msg"></div>
+    <a class="back" href="HH.HTML">← Back to Events</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const game = params.get("event") || "General Event";
+
+    document.getElementById("gameTitle").textContent = game;
+    document.getElementById("gameInput").value = game;
+
+    const form = document.getElementById("regForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      const list = JSON.parse(localStorage.getItem("arohan_regs") || "[]");
+      list.push({ ...data, time: new Date().toLocaleString() });
+      localStorage.setItem("arohan_regs", JSON.stringify(list));
+
+      msg.style.display = "block";
+      msg.textContent = `${data.name} ${data.surname}, "${data.game}" માટે રજીસ્ટ્રેશન સેવ થઈ ગયું છે.`;
+      form.reset();
+      document.getElementById("gameInput").value = game;
+    });
+  </script>
+</body>
+</html>

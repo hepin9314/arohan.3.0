@@ -224,7 +224,7 @@
       card.className = "event-card";
       card.style.setProperty("--accent", ev.color);
 
-      const url = `register.html?event=${encodeURIComponent(ev.name)}`;
+      const url = `register.HTML?game=${encodeURIComponent(ev.name)}`;
 
       card.innerHTML = `
         <div>
@@ -232,8 +232,13 @@
           <div class="event-title">${ev.name}</div>
           <div class="event-cat">${ev.cat}</div>
         </div>
-        <a href="register.HTML" target="_blank" rel="noopener noreferrer" class="event-btn">Add to registration</a>
+        <a href="${url}" class="event-btn" data-game="${ev.name}">Add to registration</a>
       `;
+
+      const btn = card.querySelector(".event-btn");
+      btn.addEventListener("click", () => {
+        sessionStorage.setItem("selectedGame", ev.name);
+      });
 
       eventsGrid.appendChild(card);
     });

@@ -13,10 +13,106 @@
     }
 
     body {
-      background: #0b0718;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(245, 184, 46, 0.20), transparent 38%),
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 52% 85%, rgba(244, 114, 182, 0.16), transparent 46%),
+        linear-gradient(135deg, #060410 0%, #14092e 45%, #09061a 100%);
+      background-size: 160% 160%;
+      background-attachment: fixed;
+      animation: bgShift 18s ease-in-out infinite alternate;
       color: #ffffff;
       min-height: 100vh;
       padding: 24px 18px 70px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 20%; }
+      50% { background-position: 100% 60%; }
+      100% { background-position: 30% 100%; }
+    }
+
+    /* Animated background layer (orbs + subtle drifting grid) */
+    .vfx-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .vfx-grid {
+      position: absolute;
+      inset: -40px;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 25%, transparent 80%);
+      animation: gridDrift 26s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(56px, 56px, 0); }
+    }
+
+    .vfx-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(85px);
+      opacity: 0.36;
+      will-change: transform;
+    }
+
+    .vfx-orb.orb-1 {
+      width: 360px;
+      height: 360px;
+      background: #f5b82e;
+      top: -90px;
+      left: -90px;
+      animation: orbMove1 16s ease-in-out infinite alternate;
+    }
+
+    .vfx-orb.orb-2 {
+      width: 420px;
+      height: 420px;
+      background: #38bdf8;
+      top: 28%;
+      right: -130px;
+      animation: orbMove2 20s ease-in-out infinite alternate;
+    }
+
+    .vfx-orb.orb-3 {
+      width: 340px;
+      height: 340px;
+      background: #a78bfa;
+      bottom: -110px;
+      left: 22%;
+      animation: orbMove3 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbMove1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(140px, 95px, 0) scale(1.18); }
+    }
+
+    @keyframes orbMove2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-160px, -110px, 0) scale(1.22); }
+    }
+
+    @keyframes orbMove3 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(110px, -120px, 0) scale(1.14); }
+    }
+
+    .topbar,
+    .wrap {
+      position: relative;
+      z-index: 1;
     }
 
     .topbar {
@@ -117,10 +213,11 @@
       min-height: 245px;
       padding: 26px 24px 24px;
       border-radius: 20px;
-      background: #140d2b;
+      background: rgba(20, 13, 43, 0.86);
+      backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
 
     .event-card::after {
@@ -135,7 +232,13 @@
 
     .event-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.22);
+      background: linear-gradient(
+        180deg,
+        var(--accent-soft, rgba(245, 184, 46, 0.16)),
+        rgba(38, 26, 77, 0.94)
+      );
+      border-color: var(--accent, rgba(255, 255, 255, 0.35));
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
     }
 
     .event-num {
@@ -162,6 +265,7 @@
     }
 
     .event-btn {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -174,17 +278,73 @@
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      transition: background 0.2s ease, color 0.2s ease;
+      overflow: visible;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
 
     .event-btn:hover {
       background: var(--accent, #f5b82e);
       color: #120b24;
       font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .event-btn:active {
+      transform: scale(0.93);
+    }
+
+    .event-btn.is-clicked {
+      animation: btnPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 0 6px var(--accent-soft, rgba(245, 184, 46, 0.35));
+    }
+
+    @keyframes btnPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.9); }
+      70% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-bubble {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255, 255, 255, 0.85),
+        var(--accent, #f5b82e) 65%,
+        transparent 100%
+      );
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+      transform: translate(-50%, -50%) scale(0.35);
+      animation: btnBubbleFloat var(--dur, 0.7s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes btnBubbleFloat {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.35);
+      }
+      55% {
+        opacity: 0.8;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -36px))) scale(var(--bs, 1.35));
+      }
     }
   </style>
 </head>
 <body>
+  <div class="vfx-bg" aria-hidden="true">
+    <div class="vfx-grid"></div>
+    <div class="vfx-orb orb-1"></div>
+    <div class="vfx-orb orb-2"></div>
+    <div class="vfx-orb orb-3"></div>
+  </div>
+
   <header class="topbar">
     <a href="index.html" class="brand">आरोहण 3.0</a>
     <a href="index.html" class="back-pill">← Back to Home</a>
@@ -223,6 +383,7 @@
       const card = document.createElement("div");
       card.className = "event-card";
       card.style.setProperty("--accent", ev.color);
+      card.style.setProperty("--accent-soft", `${ev.color}29`);
 
       const url = `register.HTML?game=${encodeURIComponent(ev.name)}`;
 
@@ -236,8 +397,52 @@
       `;
 
       const btn = card.querySelector(".event-btn");
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
         sessionStorage.setItem("selectedGame", ev.name);
+
+        btn.classList.remove("is-clicked");
+        void btn.offsetWidth;
+        btn.classList.add("is-clicked");
+
+        const rect = btn.getBoundingClientRect();
+        const clickX = e.clientX ? e.clientX - rect.left : rect.width / 2;
+        const clickY = e.clientY ? e.clientY - rect.top : rect.height / 2;
+
+        const bubbleCount = 10;
+        for (let i = 0; i < bubbleCount; i++) {
+          const bubble = document.createElement("span");
+          bubble.className = "btn-bubble";
+
+          const size = 8 + Math.random() * 14;
+          const bx = (Math.random() - 0.5) * 95;
+          const by = -(26 + Math.random() * 52);
+          const bs = (0.9 + Math.random() * 0.9).toFixed(2);
+          const dur = (0.55 + Math.random() * 0.4).toFixed(2) + "s";
+
+          bubble.style.width = `${size}px`;
+          bubble.style.height = `${size}px`;
+          bubble.style.left = `${clickX}px`;
+          bubble.style.top = `${clickY}px`;
+          bubble.style.setProperty("--bx", `${bx.toFixed(1)}px`);
+          bubble.style.setProperty("--by", `${by.toFixed(1)}px`);
+          bubble.style.setProperty("--bs", bs);
+          bubble.style.setProperty("--dur", dur);
+
+          btn.appendChild(bubble);
+          bubble.addEventListener("animationend", () => bubble.remove());
+        }
+
+        const originalText = btn.textContent;
+        btn.textContent = "Adding ✓";
+        btn.style.background = ev.color;
+        btn.style.color = "#120b24";
+        btn.style.fontWeight = "800";
+
+        setTimeout(() => {
+          btn.textContent = originalText;
+          window.location.href = url;
+        }, 480);
       });
 
       eventsGrid.appendChild(card);

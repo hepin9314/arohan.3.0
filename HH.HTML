@@ -34,7 +34,6 @@
       100% { background-position: 30% 100%; }
     }
 
-    /* Animated background layer (orbs + subtle drifting grid) */
     .vfx-bg {
       position: fixed;
       inset: 0;
@@ -241,18 +240,56 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
     }
 
+    .event-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
     .event-num {
-      font-size: 40px;
+      font-size: 90px;
       font-weight: 800;
       line-height: 1;
       color: transparent;
       -webkit-text-stroke: 1.6px var(--accent, #f5b82e);
-      margin-bottom: 18px;
       letter-spacing: 1px;
     }
 
+    .event-logo {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1.5px solid var(--accent, rgba(255, 255, 255, 0.25));
+      background: rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.22s ease;
+    }
+
+    .event-card:hover .event-logo {
+      transform: scale(1.06);
+    }
+
+    .event-logo-fallback {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--accent, rgba(255, 255, 255, 0.35));
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent, #f5b82e);
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .event-title {
-      font-size: 21px;
+      font-size: 28px;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 6px;
@@ -363,6 +400,20 @@
   </main>
 
   <script>
+    const LOGOS_BY_NAME = {
+      "Storage War": "1st.png",
+      "Business Battle": "2nd.png",
+      "Stock Market": "3rd.png",
+      "Code Mania": "4th.png",
+      "Hand Crafting": "5th.png",
+      "Book Review": "6th.png",
+      "Minute to Win It": "7th.png",
+      "Non Fire Cooking": "8th.png",
+      "Reel Making": "9th.png",
+      "Brain Time": "10th.png",
+      "Musical Masti": "11th.png"
+    };
+
     const EVENTS = [
       { num: "01", name: "Storage War", cat: "Business", color: "#f5b82e" },
       { num: "02", name: "Business Battle", cat: "Business", color: "#f5b82e" },
@@ -379,6 +430,10 @@
 
     const eventsGrid = document.getElementById("eventsGrid");
 
+    function getLogoForEvent(name) {
+      return LOGOS_BY_NAME[name] || "";
+    }
+
     EVENTS.forEach((ev) => {
       const card = document.createElement("div");
       card.className = "event-card";
@@ -386,10 +441,23 @@
       card.style.setProperty("--accent-soft", `${ev.color}29`);
 
       const url = `register.HTML?game=${encodeURIComponent(ev.name)}`;
+      const logoSrc = getLogoForEvent(ev.name);
+      const initials = ev.name
+        .split(" ")
+        .map((w) => w[0])
+        .slice(0, 2)
+        .join("");
+
+      const logoHtml = logoSrc
+        ? `<img src="${logoSrc}" alt="${ev.name} logo" class="event-logo" loading="lazy" onerror="this.outerHTML='<div class=\\'event-logo-fallback\\'>${initials}</div>'" />`
+        : `<div class="event-logo-fallback">${initials}</div>`;
 
       card.innerHTML = `
         <div>
-          <div class="event-num">${ev.num}</div>
+          <div class="event-head">
+            <div class="event-num">${ev.num}</div>
+            ${logoHtml}
+          </div>
           <div class="event-title">${ev.name}</div>
           <div class="event-cat">${ev.cat}</div>
         </div>

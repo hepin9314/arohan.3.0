@@ -216,7 +216,24 @@
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
+      --mx: 50%;
+      --my: 50%;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    /* Updated spotlight glow effect inside card */
+    .event-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        300px circle at var(--mx) var(--my),
+        var(--accent-soft, rgba(245, 184, 46, 0.24)),
+        transparent 68%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }
 
     .event-card::after {
@@ -227,17 +244,29 @@
       bottom: 0;
       height: 5px;
       background: var(--accent, #f5b82e);
+      transition: height 0.22s ease;
+    }
+
+    .event-card:hover::before {
+      opacity: 1;
     }
 
     .event-card:hover {
-      transform: translateY(-4px);
-      background: linear-gradient(
-        180deg,
-        var(--accent-soft, rgba(245, 184, 46, 0.16)),
-        rgba(38, 26, 77, 0.94)
-      );
+      transform: translateY(-5px);
       border-color: var(--accent, rgba(255, 255, 255, 0.35));
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
+    }
+
+    .event-card:hover::after {
+      height: 7px;
+    }
+
+    .event-head,
+    .event-title,
+    .event-cat,
+    .event-btn {
+      position: relative;
+      z-index: 1;
     }
 
     .event-head {
@@ -266,11 +295,11 @@
       background: rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-      transition: transform 0.22s ease;
+      transition: transform 0.25s ease;
     }
 
     .event-card:hover .event-logo {
-      transform: scale(1.06);
+      transform: scale(1.06) rotate(-1deg);
     }
 
     .event-logo-fallback {
@@ -315,7 +344,7 @@
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      overflow: visible;
+      overflow: hidden;
       cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
@@ -328,48 +357,27 @@
     }
 
     .event-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.95);
     }
 
-    .event-btn.is-clicked {
-      animation: btnPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 0 0 6px var(--accent-soft, rgba(245, 184, 46, 0.35));
-    }
-
-    @keyframes btnPop {
-      0% { transform: scale(1); }
-      35% { transform: scale(0.9); }
-      70% { transform: scale(1.05); }
-      100% { transform: scale(1); }
-    }
-
-    .btn-bubble {
+    /* Updated click effect: expanding shockwave ring */
+    .btn-ring {
       position: absolute;
       border-radius: 999px;
       pointer-events: none;
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      background: radial-gradient(
-        circle at 30% 30%,
-        rgba(255, 255, 255, 0.85),
-        var(--accent, #f5b82e) 65%,
-        transparent 100%
-      );
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
-      transform: translate(-50%, -50%) scale(0.35);
-      animation: btnBubbleFloat var(--dur, 0.7s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      transform: translate(-50%, -50%) scale(0.2);
+      animation: ringExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes btnBubbleFloat {
+    @keyframes ringExpand {
       0% {
         opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.35);
-      }
-      55% {
-        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(0.2);
       }
       100% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -36px))) scale(var(--bs, 1.35));
+        transform: translate(-50%, -50%) scale(4.2);
       }
     }
   </style>
@@ -438,7 +446,7 @@
       const card = document.createElement("div");
       card.className = "event-card";
       card.style.setProperty("--accent", ev.color);
-      card.style.setProperty("--accent-soft", `${ev.color}29`);
+      card.style.setProperty("--accent-soft", `${ev.color}36`);
 
       const url = `register.HTML?game=${encodeURIComponent(ev.name)}`;
       const logoSrc = getLogoForEvent(ev.name);
@@ -464,42 +472,30 @@
         <a href="${url}" class="event-btn" data-game="${ev.name}">Add to registration</a>
       `;
 
+      // Spotlight cursor tracking inside each card
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+
       const btn = card.querySelector(".event-btn");
       btn.addEventListener("click", (e) => {
         e.preventDefault();
         sessionStorage.setItem("selectedGame", ev.name);
 
-        btn.classList.remove("is-clicked");
-        void btn.offsetWidth;
-        btn.classList.add("is-clicked");
-
         const rect = btn.getBoundingClientRect();
         const clickX = e.clientX ? e.clientX - rect.left : rect.width / 2;
         const clickY = e.clientY ? e.clientY - rect.top : rect.height / 2;
 
-        const bubbleCount = 10;
-        for (let i = 0; i < bubbleCount; i++) {
-          const bubble = document.createElement("span");
-          bubble.className = "btn-bubble";
-
-          const size = 8 + Math.random() * 14;
-          const bx = (Math.random() - 0.5) * 95;
-          const by = -(26 + Math.random() * 52);
-          const bs = (0.9 + Math.random() * 0.9).toFixed(2);
-          const dur = (0.55 + Math.random() * 0.4).toFixed(2) + "s";
-
-          bubble.style.width = `${size}px`;
-          bubble.style.height = `${size}px`;
-          bubble.style.left = `${clickX}px`;
-          bubble.style.top = `${clickY}px`;
-          bubble.style.setProperty("--bx", `${bx.toFixed(1)}px`);
-          bubble.style.setProperty("--by", `${by.toFixed(1)}px`);
-          bubble.style.setProperty("--bs", bs);
-          bubble.style.setProperty("--dur", dur);
-
-          btn.appendChild(bubble);
-          bubble.addEventListener("animationend", () => bubble.remove());
-        }
+        const ring = document.createElement("span");
+        ring.className = "btn-ring";
+        ring.style.width = "36px";
+        ring.style.height = "36px";
+        ring.style.left = `${clickX}px`;
+        ring.style.top = `${clickY}px`;
+        btn.appendChild(ring);
+        ring.addEventListener("animationend", () => ring.remove());
 
         const originalText = btn.textContent;
         btn.textContent = "Adding ✓";
@@ -510,7 +506,7 @@
         setTimeout(() => {
           btn.textContent = originalText;
           window.location.href = url;
-        }, 480);
+        }, 420);
       });
 
       eventsGrid.appendChild(card);

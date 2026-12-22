@@ -50,7 +50,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 640px;
+      max-width: 720px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
@@ -65,21 +65,24 @@
       margin-bottom: 1.5rem;
     }
 
-    .btn-home {
+    .btn-back {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
       padding: 0.55rem 1.1rem;
+      border: none;
       border-radius: 999px;
       background: var(--gold);
       color: #14111a;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.88rem;
       text-decoration: none;
+      cursor: pointer;
       transition: transform 0.18s ease, filter 0.18s ease;
     }
 
-    .btn-home:hover {
+    .btn-back:hover {
       transform: translateY(-1px);
       filter: brightness(1.06);
     }
@@ -94,31 +97,162 @@
     }
 
     .reg-title {
-      margin: 0 0 0.35rem;
+      margin: 0 0 1rem;
       font-size: 2rem;
       line-height: 1.15;
     }
 
-    .reg-subtitle {
-      margin: 0 0 1.75rem;
+    .fee-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 1rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 12px;
+      background: rgba(240, 190, 45, 0.1);
+      border: 1px solid rgba(240, 190, 45, 0.35);
       font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .fee-banner strong {
+      color: var(--gold);
+    }
+
+    .rules-box {
+      margin: 0 0 1.75rem;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(240, 190, 45, 0.06);
+      border: 1px solid rgba(240, 190, 45, 0.28);
+      border-left: 4px solid var(--gold);
+    }
+
+    .rules-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .rules-title {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .rules-note {
+      font-size: 0.78rem;
       color: var(--text-muted);
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .rules-list li + li {
+      margin-top: 0.3rem;
+    }
+
+    .themes-box {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(240, 190, 45, 0.28);
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .themes-box ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .themes-box li + li {
+      margin-top: 0.2rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.5rem 0 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .member-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-mini {
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(240, 190, 45, 0.4);
+      background: rgba(240, 190, 45, 0.14);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-mini:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .participant-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .participant-title {
+      margin: 0 0 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
     }
 
     .name-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
+      gap: 0.85rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
     }
 
     .field {
-      margin-bottom: 1.15rem;
+      margin-bottom: 0.95rem;
     }
 
     label {
       display: block;
-      margin-bottom: 0.4rem;
-      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: rgba(255, 255, 255, 0.82);
     }
@@ -131,12 +265,12 @@
     input,
     select {
       width: 100%;
-      padding: 0.8rem 0.95rem;
+      padding: 0.75rem 0.9rem;
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-field);
       color: var(--text-main);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -158,16 +292,61 @@
       box-shadow: 0 0 0 3px rgba(240, 190, 45, 0.18);
     }
 
-    .hint {
-      display: block;
-      margin-top: 0.35rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+    .summary-box {
+      margin: 1rem 0 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(240, 190, 45, 0.3);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.94rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .summary-row.total {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0;
+    }
+
+    .error-msg {
+      margin: 0 0 0.85rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 0.88rem;
+    }
+
+    .receipt-box {
+      margin-top: 1.25rem;
+      padding: 1.15rem;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .receipt-box h3 {
+      margin: 0 0 0.5rem;
+      color: #86efac;
+      font-size: 1rem;
     }
 
     .btn-submit {
       width: 100%;
-      margin-top: 0.5rem;
+      margin-top: 0.35rem;
       padding: 0.95rem 1.4rem;
       border: none;
       border-radius: 12px;
@@ -202,12 +381,13 @@
       color: var(--gold);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .reg-card {
         padding: 1.35rem;
       }
 
-      .name-grid {
+      .name-grid,
+      .two-col {
         grid-template-columns: 1fr;
         gap: 0;
       }
@@ -219,57 +399,66 @@
 
   <main class="reg-card">
     <div class="reg-top">
-      <a class="btn-home" href="index.html">← Back to Home</a>
+      <button type="button" class="btn-back" id="btnBack">← Back</button>
     </div>
 
     <p class="eyebrow">Selected Game</p>
     <h1 class="reg-title" id="gameTitle">Business Battle</h1>
-    <p class="reg-subtitle">आरोहण 3.0 · Complete your details below to register.</p>
+
+    <div class="fee-banner">
+      <span>Registration Fee: <strong>₹200 per person</strong></span>
+      <span class="rules-note" id="memberRuleNote">Team of 2–3 persons</span>
+    </div>
+
+    <section class="rules-box" aria-live="polite">
+      <div class="rules-header">
+        <h2 class="rules-title">Rules &amp; Regulations</h2>
+        <span class="rules-note" id="rulesGameTag">आरोहण 3.0</span>
+      </div>
+      <ol class="rules-list" id="rulesList"></ol>
+      <div class="themes-box" id="themesBox" hidden>
+        <strong>Themes for Book:</strong>
+        <ul id="themesList"></ul>
+      </div>
+    </section>
 
     <form id="registrationForm" novalidate>
-      <div class="name-grid">
-        <div class="field">
-          <label for="name">Name<span class="req">*</span></label>
-          <input id="name" name="name" type="text" placeholder="Enter your name" required />
-        </div>
+      <input type="hidden" id="selectedGame" name="game" value="Business Battle" />
+      <input type="hidden" id="entryFeePerPerson" name="feePerPerson" value="200" />
+      <input type="hidden" id="totalFeeInput" name="totalFee" value="400" />
+      <input type="hidden" id="participantCountInput" name="participantCount" value="2" />
 
-        <div class="field">
-          <label for="fatherName">Father's Name<span class="req">*</span></label>
-          <input id="fatherName" name="fatherName" type="text" placeholder="Enter father's name" required />
-        </div>
-
-        <div class="field">
-          <label for="surname">Surname<span class="req">*</span></label>
-          <input id="surname" name="surname" type="text" placeholder="Enter your surname" required />
+      <div class="section-head">
+        <h2 class="section-title">Participant Details</h2>
+        <div class="member-controls" id="memberControls" hidden>
+          <button type="button" class="btn-mini" id="btnRemoveMember">− Remove</button>
+          <button type="button" class="btn-mini" id="btnAddMember">+ Add Member</button>
         </div>
       </div>
 
-      <div class="field">
-        <label for="email">Email ID<span class="req">*</span></label>
-        <input id="email" name="email" type="email" placeholder="name@example.com" required />
-        <span class="hint">Confirmation details will be sent here.</span>
+      <div id="participantsContainer"></div>
+
+      <div class="summary-box" aria-live="polite">
+        <div class="summary-row">
+          <span>Fee per person</span>
+          <span>₹200</span>
+        </div>
+        <div class="summary-row">
+          <span>Total Participants</span>
+          <strong id="summaryCount">2</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Total Payable Fee</span>
+          <span id="summaryTotal">₹400</span>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="phone">Phone Number<span class="req">*</span></label>
-        <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Enter 10-digit mobile number" required />
-      </div>
+      <div class="error-msg" id="errorMsg" hidden></div>
 
-      <div class="field">
-        <label for="course">Course<span class="req">*</span></label>
-        <select id="course" name="course" required>
-          <option value="" selected disabled>-- Select Course --</option>
-          <option value="BCA">BCA</option>
-          <option value="BBA">BBA</option>
-          <option value="B.Com">B.Com</option>
-          <option value="B.Sc">B.Sc</option>
-          <option value="BA">BA</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-
-      <button class="btn-submit" type="submit">Submit Registration</button>
+      <button class="btn-submit" id="submitBtn" type="submit">Submit Registration (₹400)</button>
     </form>
+
+    <div class="receipt-box" id="receiptBox" hidden></div>
 
     <div class="reg-footer">
       <a class="back-link" href="events.html">← Back to Events</a>
@@ -277,12 +466,434 @@
   </main>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const game = params.get("game");
-    if (game) {
-      document.getElementById("gameTitle").textContent = game;
-      document.title = `Registration – ${game} | आरोहण 3.0`;
+    const FEE_PER_PERSON = 200;
+    const FEE_RULE = "Registration fee is ₹200 per person.";
+
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
+
+    document.getElementById("btnBack").addEventListener("click", () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "events.html";
+      }
+    });
+
+    const DEFAULT_RULES = [
+      FEE_RULE,
+      "Participants must carry a valid college ID card.",
+      "Report to the venue on time before the event starts.",
+      "The decision of the judges will be final.",
+      "Further rules will be explained on the day of the event."
+    ];
+
+    const GAME_RULES = {
+      "storage war": {
+        title: "Storage War",
+        minMembers: 2,
+        maxMembers: 2,
+        defaultMembers: 2,
+        roles: ["Buyer", "Seller"],
+        rules: [
+          FEE_RULE,
+          "A strategic buying & selling game where teams compete to make maximum profit from unknown storage units.",
+          "Each team will have 2 members: one Buyer and one Seller.",
+          "A maximum of 2 teams per college/stream are allowed.",
+          "Storage units will be partially revealed for auction.",
+          "After buying a unit, teams inspect the items and the Seller negotiates to sell them for the best price.",
+          "The winner will be decided based on overall Profit or Loss, calculated after all buying and selling rounds.",
+          "Further rules will be explained on the day of the event."
+        ]
+      },
+      "business battle": {
+        title: "Business Battle",
+        minMembers: 2,
+        maxMembers: 3,
+        defaultMembers: 2,
+        rules: [
+          FEE_RULE,
+          "Participation will be in teams of 2 to 3 students. (Minimum 2)",
+          "Each team must register before the commencement of the event.",
+          "There will be four rounds in this game. All four rounds will be interconnected, following a business development journey (on the spot): Generating a Business Idea, creating a Brand Name, Logo and Tagline, creating an Advertisement, and finally Pitching the Business Idea to the Judges.",
+          "Teams must continue with the same business idea throughout all four rounds.",
+          "Participants must complete each activity within the allotted time.",
+          "Every team member must actively participate in the activities.",
+          "Creativity, originality, teamwork and presentation skills will be considered for evaluation.",
+          "Any form of misconduct may lead to disqualification.",
+          "The decision of the judges will be final and binding."
+        ]
+      },
+      "code mania": {
+        title: "Code Mania",
+        minMembers: 1,
+        maxMembers: 2,
+        defaultMembers: 1,
+        rules: [
+          FEE_RULE,
+          "Event Schedule (2 Hours): 00:00–00:05 Welcome & Instructions (5 min); 00:05–00:35 Round 1: Prompt Engineering Battle (30 min); 00:35–00:40 Transition & Preparation (5 min); 00:40–01:05 Round 2: Mystery Chit Challenge (25 min); 00:40/01:05–01:10 Transition & Preparation (5 min); 01:10–01:55 Round 3: Python Treasure Hunt (45 min); 01:55–02:00 Results & Winner Announcement (5 min).",
+          "Round 1 – Prompt Engineering Battle (30 min): Students will participate individually or in teams of two. Each participant/team will receive one common creative topic and must write their own original AI prompt (ChatGPT, Google Gemini, or Microsoft Copilot are allowed).",
+          "Round 1 continued: Generate an output using the prompt, complete within time, do not copy prompts from others, and submit the final AI-generated output to the judges.",
+          "Round 2 – Mystery Chit Challenge: Pick Your Luck! (25 min): Pick two random chits from the mystery box, each containing one surprise task, complete the task, and do not exchange chits with another participant.",
+          "Round 3 – Python Treasure Hunt (45 min): Divided into teams; receive a starting clue, solve Python programming questions in sequence to unlock the next clue, do not share answers/clues or search outside permitted areas, and the first team to unlock the treasure box wins.",
+          "Any unfair means or misconduct will lead to disqualification."
+        ]
+      },
+      "non fire cooking": {
+        title: "Non-Fire Cooking Competition",
+        minMembers: 1,
+        maxMembers: 1,
+        defaultMembers: 1,
+        rules: [
+          FEE_RULE,
+          "Every participant must prepare their dish independently.",
+          "Gas, stoves, microwave ovens, or any other source of fire or heat must not be used to prepare the dish.",
+          "Ingredients such as flour, vegetables, fruits, bread, biscuits, milk, curd, etc. may be used.",
+          "The prepared dish must be clean, hygienic, and healthy.",
+          "Each participant must bring all the materials required for preparing their dish.",
+          "The dish must be presented in an attractive manner.",
+          "Participants must submit the name of the dish along with a list of the ingredients used.",
+          "Special attention must be paid to cleanliness and proper arrangement throughout the competition.",
+          "The judges' decision will be final and binding on all participants.",
+          "Once the time limit is over, participants will not be allowed to continue preparing their dishes.",
+          "The time limit for the competition will be 90 minutes."
+        ]
+      },
+      "reel making": {
+        title: "Reel Making",
+        minMembers: 1,
+        maxMembers: 2,
+        defaultMembers: 2,
+        rules: [
+          FEE_RULE,
+          "Each team may consist of maximum 2 members.",
+          "Reels should be prepared aligned with the theme to be given on the day of the event.",
+          "Team should create impactful reel of (60 second).",
+          "Exceeding the time limit will end up to cancellation of the team.",
+          "No communal of individual defamation or vulgarity will be entertained.",
+          "Needed device and other amenities should be carried by the participants."
+        ]
+      },
+      "book review": {
+        title: "Book Review",
+        minMembers: 1,
+        maxMembers: 1,
+        defaultMembers: 1,
+        rules: [
+          FEE_RULE,
+          "Individual Participant is allowed.",
+          "The book review can be presented in English, Gujarati and Hindi.",
+          "A maximum of 4 to 5 minutes will be allotted to each participant.",
+          "The participant must bring the concerned book and ID CARD.",
+          "The decision of the judge will be considered final.",
+          "Further rules will be explained on the day of event."
+        ],
+        themes: [
+          "Voice of youth minds (youth)",
+          "World of 50 story (Confidence)",
+          "From pages to power (motivational)",
+          "Read to Rise(Knowledgable)",
+          "Books that change lives (Historical)"
+        ]
+      },
+      "stock market": {
+        title: "Stock Market",
+        minMembers: 2,
+        maxMembers: 2,
+        defaultMembers: 2,
+        rules: [
+          FEE_RULE,
+          "A high-energy trading game where teams react to constant market news and try to build the highest portfolio value.",
+          "Each team must consist of 2 members.",
+          "A maximum of 2 teams per college/stream are allowed.",
+          "Each team will be given one trading account with fixed amount of virtual money",
+          "Further rules will be explained on the day of the event."
+        ]
+      },
+      "treasure hunt": {
+        title: "Treasure Hunt",
+        minMembers: 2,
+        maxMembers: 2,
+        defaultMembers: 2,
+        rules: [
+          FEE_RULE,
+          "Each team must consist of 2 members. Every participant must carry their valid college ID card.",
+          "All teams must report to the designated starting point 15 minutes before the event begins.",
+          "The total time limit for the game is 60 minutes (1 hour).",
+          "Mobile phones or digital gadgets are strictly prohibited.",
+          "Further rules will declare at a time."
+        ]
+      },
+      "minute to win it": {
+        title: "One Minute to Win It",
+        minMembers: 2,
+        maxMembers: 2,
+        defaultMembers: 2,
+        rules: [
+          FEE_RULE,
+          "This is a task-based game designed to foster team spirit.",
+          "Each team must consist of two members.",
+          "The event will consist of multiple rounds, each with specific tasks to be completed within the given time.",
+          "There is no limit on the number of teams participating from each college or stream.",
+          "Further rules and instructions will be explained on the day of the event."
+        ]
+      },
+      "musical masti": {
+        title: "Musical Masti",
+        minMembers: 1,
+        maxMembers: 1,
+        defaultMembers: 1,
+        rules: [
+          FEE_RULE,
+          "Solo singing competition.",
+          "Bollywood or later songs in Gujarati or Hindi (unplugged).",
+          "Maximum performance time: 5 minutes.",
+          "Participants must bring their own instruments, if required.",
+          "Bring your own karaoke track.",
+          "Live auto-tune and voice-changing effects are not permitted.",
+          "Judges' decisions will be final.",
+          "Additional rules will be announced on the event day."
+        ]
+      },
+      "hand crafting": {
+        title: "Hand Crafting",
+        minMembers: 1,
+        maxMembers: 1,
+        defaultMembers: 1,
+        rules: [
+          FEE_RULE,
+          "Machine-made or readymade items are not allowed.",
+          "Each participant can present only one craft.",
+          "Your work must be your own creation, not copied.",
+          "Make and finish your craft within the time limit, at the event place.",
+          "You must bring all your required materials yourself.",
+          "Do not take help from anyone during the competition.",
+          "The decision of the judge will be considered final."
+        ]
+      }
+    };
+
+    const GAME_ALIASES = {
+      "storage-war": "storage war",
+      "business-battle": "business battle",
+      "bizzblitzz": "business battle",
+      "bizzblitzz (business battle)": "business battle",
+      "code-mania": "code mania",
+      "coding mania": "code mania",
+      "coding-mania": "code mania",
+      "non-fire-cooking": "non fire cooking",
+      "non-fire-cooking-competition": "non fire cooking",
+      "non fire cooking competition": "non fire cooking",
+      "reel-making": "reel making",
+      "book-review": "book review",
+      "stock-market": "stock market",
+      "treasure-hunt": "treasure hunt",
+      "minute-to-win-it": "minute to win it",
+      "one-minute-to-win-it": "minute to win it",
+      "one minute to win it": "minute to win it",
+      "musical-masti": "musical masti",
+      "hand-crafting": "hand crafting"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const rawGame = (params.get("game") || "").trim();
+    const cleanedKey = rawGame.toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+    const normalizedKey = GAME_ALIASES[rawGame.toLowerCase()] || GAME_ALIASES[cleanedKey] || cleanedKey;
+
+    const matchedGame = GAME_RULES[normalizedKey];
+    const displayGame = matchedGame ? matchedGame.title : (rawGame || "Business Battle");
+
+    const minMembers = matchedGame?.minMembers ?? 1;
+    const maxMembers = matchedGame?.maxMembers ?? 1;
+    let currentMembers = matchedGame?.defaultMembers ?? minMembers;
+
+    document.getElementById("gameTitle").textContent = displayGame;
+    document.getElementById("selectedGame").value = displayGame;
+    document.getElementById("rulesGameTag").textContent = `आरोहण 3.0 · ${displayGame}`;
+    document.title = `Registration – ${displayGame} | आरोहण 3.0`;
+
+    const memberRuleNote = document.getElementById("memberRuleNote");
+    memberRuleNote.textContent =
+      minMembers === maxMembers
+        ? (minMembers === 1 ? "Solo (1 person)" : `Team of ${minMembers} persons`)
+        : `Team of ${minMembers}–${maxMembers} persons`;
+
+    const rulesList = document.getElementById("rulesList");
+    const themesBox = document.getElementById("themesBox");
+    const themesList = document.getElementById("themesList");
+
+    const rulesToShow = matchedGame ? matchedGame.rules : DEFAULT_RULES;
+    rulesList.innerHTML = rulesToShow.map((rule) => `<li>${rule}</li>`).join("");
+
+    if (matchedGame && Array.isArray(matchedGame.themes) && matchedGame.themes.length > 0) {
+      themesList.innerHTML = matchedGame.themes.map((theme) => `<li>${theme}</li>`).join("");
+      themesBox.hidden = false;
+    } else {
+      themesBox.hidden = true;
+    }
+
+    const participantsContainer = document.getElementById("participantsContainer");
+    const memberControls = document.getElementById("memberControls");
+    const btnAddMember = document.getElementById("btnAddMember");
+    const btnRemoveMember = document.getElementById("btnRemoveMember");
+
+    function snapshotCurrentValues() {
+      const cards = [...participantsContainer.querySelectorAll(".participant-card")];
+      return cards.map((card) => ({
+        name: card.querySelector('[data-field="name"]')?.value ?? "",
+        fatherName: card.querySelector('[data-field="fatherName"]')?.value ?? "",
+        surname: card.querySelector('[data-field="surname"]')?.value ?? "",
+        email: card.querySelector('[data-field="email"]')?.value ?? "",
+        phone: card.querySelector('[data-field="phone"]')?.value ?? "",
+        course: card.querySelector('[data-field="course"]')?.value ?? ""
+      }));
+    }
+
+    function updateFeeSummary() {
+      const count = currentMembers;
+      const total = count * FEE_PER_PERSON;
+
+      document.getElementById("summaryCount").textContent = String(count);
+      document.getElementById("summaryTotal").textContent = `₹${total}`;
+      document.getElementById("participantCountInput").value = String(count);
+      document.getElementById("totalFeeInput").value = String(total);
+      document.getElementById("submitBtn").textContent = `Submit Registration (₹${total})`;
+
+      btnRemoveMember.disabled = count <= minMembers;
+      btnAddMember.disabled = count >= maxMembers;
+    }
+
+    function renderParticipants() {
+      const saved = snapshotCurrentValues();
+      const roles = matchedGame?.roles || [];
+
+      memberControls.hidden = minMembers === maxMembers;
+
+      let html = "";
+      for (let i = 0; i < currentMembers; i++) {
+        const d = saved[i] || {};
+        const roleLabel = roles[i] ? ` (${roles[i]})` : (currentMembers > 1 ? ` ${i + 1}` : "");
+        const titleText = currentMembers === 1 && !roles[i]
+          ? "Participant Details"
+          : `Participant${roleLabel}`;
+
+        html += `
+          <div class="participant-card" data-index="${i}">
+            <h3 class="participant-title">${titleText}</h3>
+            <div class="name-grid">
+              <div class="field">
+                <label for="name_${i}">Name<span class="req">*</span></label>
+                <input id="name_${i}" data-field="name" type="text" placeholder="Enter name" value="${escapeAttr(d.name)}" required />
+              </div>
+              <div class="field">
+                <label for="fatherName_${i}">Father's Name<span class="req">*</span></label>
+                <input id="fatherName_${i}" data-field="fatherName" type="text" placeholder="Enter father's name" value="${escapeAttr(d.fatherName)}" required />
+              </div>
+              <div class="field">
+                <label for="surname_${i}">Surname<span class="req">*</span></label>
+                <input id="surname_${i}" data-field="surname" type="text" placeholder="Enter surname" value="${escapeAttr(d.surname)}" required />
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="email_${i}">Email ID<span class="req">*</span></label>
+                <input id="email_${i}" data-field="email" type="email" placeholder="name@example.com" value="${escapeAttr(d.email)}" required />
+              </div>
+              <div class="field">
+                <label for="phone_${i}">Phone Number<span class="req">*</span></label>
+                <input id="phone_${i}" data-field="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" value="${escapeAttr(d.phone)}" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="course_${i}">Course<span class="req">*</span></label>
+              <select id="course_${i}" data-field="course" required>
+                <option value="" ${!d.course ? "selected" : ""} disabled>-- Select Course --</option>
+                <option value="BCA" ${d.course === "BCA" ? "selected" : ""}>BCA</option>
+                <option value="BBA" ${d.course === "BBA" ? "selected" : ""}>BBA</option>
+                <option value="B.Com" ${d.course === "B.Com" ? "selected" : ""}>B.Com</option>
+                <option value="B.Sc" ${d.course === "B.Sc" ? "selected" : ""}>B.Sc</option>
+                <option value="BA" ${d.course === "BA" ? "selected" : ""}>BA</option>
+                <option value="Other" ${d.course === "Other" ? "selected" : ""}>Other</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }
+
+      participantsContainer.innerHTML = html;
+      updateFeeSummary();
+    }
+
+    btnAddMember.addEventListener("click", () => {
+      if (currentMembers < maxMembers) {
+        currentMembers += 1;
+        renderParticipants();
+      }
+    });
+
+    btnRemoveMember.addEventListener("click", () => {
+      if (currentMembers > minMembers) {
+        currentMembers -= 1;
+        renderParticipants();
+      }
+    });
+
+    renderParticipants();
+
+    const form = document.getElementById("registrationForm");
+    const errorMsg = document.getElementById("errorMsg");
+    const receiptBox = document.getElementById("receiptBox");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      errorMsg.hidden = true;
+      receiptBox.hidden = true;
+
+      const participants = snapshotCurrentValues();
+      for (let i = 0; i < participants.length; i++) {
+        const p = participants[i];
+        const label = participants.length > 1 ? `Participant ${i + 1}` : "Participant";
+        if (!p.name.trim() || !p.fatherName.trim() || !p.surname.trim()) {
+          errorMsg.textContent = `${label}: Name, Father's Name, and Surname are required.`;
+          errorMsg.hidden = false;
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim())) {
+          errorMsg.textContent = `${label}: Please enter a valid Email ID.`;
+          errorMsg.hidden = false;
+          return;
+        }
+        if (!/^[0-9]{10}$/.test(p.phone.trim())) {
+          errorMsg.textContent = `${label}: Please enter a valid 10-digit Phone Number.`;
+          errorMsg.hidden = false;
+          return;
+        }
+        if (!p.course) {
+          errorMsg.textContent = `${label}: Please select a Course.`;
+          errorMsg.hidden = false;
+          return;
+        }
+      }
+
+      const totalFee = participants.length * FEE_PER_PERSON;
+      const listHtml = participants
+        .map((p, idx) => `<li><strong>P${idx + 1}:</strong> ${escapeAttr(p.name)} ${escapeAttr(p.fatherName)} ${escapeAttr(p.surname)} (${escapeAttr(p.course)}) — ${escapeAttr(p.phone)}</li>`)
+        .join("");
+
+      receiptBox.innerHTML = `
+        <h3>Registration Summary Ready</h3>
+        <div><strong>Game:</strong> ${escapeAttr(displayGame)}</div>
+        <div><strong>Participants:</strong> ${participants.length}</div>
+        <div><strong>Total Fee:</strong> ₹${totalFee} (${participants.length} × ₹200)</div>
+        <ul style="margin:0.5rem 0 0;padding-left:1.2rem;">${listHtml}</ul>
+      `;
+      receiptBox.hidden = false;
+    });
 
     // Gold Aurora Waves + Rotating Geometric Rings
     const canvas = document.getElementById("particlesCanvas");
@@ -334,7 +945,6 @@
       ctx.save();
       ctx.translate(cx, cy);
 
-      // Outer dashed gold ring
       ctx.save();
       ctx.rotate(t * 0.12);
       ctx.strokeStyle = "rgba(240, 190, 45, 0.14)";
@@ -345,7 +955,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Inner subtle hexagon ring
       ctx.save();
       ctx.rotate(-t * 0.08);
       ctx.strokeStyle = "rgba(255, 224, 120, 0.09)";

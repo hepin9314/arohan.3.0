@@ -235,7 +235,7 @@
 
     .name-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem;
     }
 
@@ -365,20 +365,202 @@
       filter: brightness(1.05);
     }
 
-    .reg-footer {
-      margin-top: 1.25rem;
+    /* Check Your Details & Payment Modals */
+    .verify-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 4, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .verify-backdrop[hidden] {
+      display: none;
+    }
+
+    .verify-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #141122;
+      border: 1px solid rgba(240, 190, 45, 0.45);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .verify-modal h3 {
+      margin: 0 0 0.35rem;
+      color: var(--gold);
+      font-size: 1.25rem;
+    }
+
+    .verify-sub {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .verify-list {
+      margin: 0.75rem 0 1.25rem;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin: 0.85rem 0 1rem;
+    }
+
+    .pay-option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .pay-option:hover {
+      border-color: rgba(240, 190, 45, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .pay-option.active {
+      border-color: var(--gold);
+      background: rgba(240, 190, 45, 0.14);
+      box-shadow: 0 0 0 2px rgba(240, 190, 45, 0.2);
+    }
+
+    .pay-option strong {
+      font-size: 0.98rem;
+      color: var(--gold);
+    }
+
+    .pay-option span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .payment-note {
+      margin: 0 0 1rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(240, 190, 45, 0.35);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .qr-panel {
+      margin: 0 0 1rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(240, 190, 45, 0.35);
       text-align: center;
     }
 
-    .back-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      transition: color 0.2s ease;
+    .qr-box {
+      width: 220px;
+      height: 220px;
+      max-width: 100%;
+      margin: 0.5rem auto 0.6rem;
+      padding: 8px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .back-link:hover {
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .upi-app-btn {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(240, 190, 45, 0.16);
+      border: 1px solid rgba(240, 190, 45, 0.45);
       color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .qr-fields {
+      text-align: left;
+      margin-top: 0.25rem;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: auto;
+      margin-top: 2px;
+      accent-color: var(--gold);
+    }
+
+    .verify-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 0.75rem;
+    }
+
+    .btn-edit {
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-confirm {
+      padding: 0.85rem 1rem;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #14111a;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-confirm:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
     }
 
     @media (max-width: 640px) {
@@ -387,9 +569,16 @@
       }
 
       .name-grid,
-      .two-col {
+      .two-col,
+      .payment-options,
+      .verify-actions {
         grid-template-columns: 1fr;
         gap: 0;
+      }
+
+      .payment-options,
+      .verify-actions {
+        gap: 0.6rem;
       }
     }
   </style>
@@ -427,6 +616,7 @@
       <input type="hidden" id="entryFeePerPerson" name="feePerPerson" value="200" />
       <input type="hidden" id="totalFeeInput" name="totalFee" value="400" />
       <input type="hidden" id="participantCountInput" name="participantCount" value="2" />
+      <input type="hidden" id="paymentMethodInput" name="paymentMethod" value="Online" />
 
       <div class="section-head">
         <h2 class="section-title">Participant Details</h2>
@@ -459,15 +649,81 @@
     </form>
 
     <div class="receipt-box" id="receiptBox" hidden></div>
-
-    <div class="reg-footer">
-      <a class="back-link" href="events.html">← Back to Events</a>
-    </div>
   </main>
+
+  <!-- Step 1 Modal: Check Your Details -->
+  <div class="verify-backdrop" id="verifyModal" hidden role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+    <div class="verify-modal">
+      <h3 id="verifyTitle">Check Your Details</h3>
+      <p class="verify-sub">Please verify all participant details and total fee before choosing payment method.</p>
+      <div id="verifySummary"></div>
+      <div class="verify-actions">
+        <button type="button" class="btn-edit" id="btnEditDetails">← Edit Details</button>
+        <button type="button" class="btn-confirm" id="btnFinalRegister">Final Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 Modal: Choose Payment Method -->
+  <div class="verify-backdrop" id="paymentModal" hidden role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <div class="verify-modal">
+      <h3 id="paymentTitle">Choose Payment Method</h3>
+      <p class="verify-sub" id="paymentAmountSub">Total Payable Fee: ₹400</p>
+
+      <div class="payment-options" role="radiogroup" aria-label="Payment method">
+        <button type="button" class="pay-option active" data-method="Online" aria-checked="true">
+          <strong>Online</strong>
+          <span>Scan Google Pay / UPI QR</span>
+        </button>
+        <button type="button" class="pay-option" data-method="Cash" aria-checked="false">
+          <strong>Cash</strong>
+          <span>Pay at registration desk</span>
+        </button>
+      </div>
+
+      <div class="qr-panel" id="qrPanel">
+        <strong style="color: var(--gold); font-size: 0.95rem;" id="qrPayTitle">Scan &amp; Pay ₹400</strong>
+
+        <div class="qr-box" id="dynamicQrBox">
+          <img id="qrImage" src="payment-qr.jpeg" alt="UPI Payment QR Code" />
+        </div>
+
+        <a class="upi-app-btn" id="upiDeepLinkBtn" href="#">Open in UPI App</a>
+
+        <div class="qr-fields">
+          <div class="field">
+            <label for="utrInput">UPI Transaction ID / UTR (12 digits)<span class="req">*</span></label>
+            <input id="utrInput" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR number" />
+          </div>
+          <div class="field" style="margin-bottom: 0.5rem;">
+            <label for="paymentScreenshot">Payment Screenshot<span class="req">*</span></label>
+            <input id="paymentScreenshot" type="file" accept="image/*" />
+          </div>
+          <label class="check-row" for="confirmPaidCheckbox">
+            <input id="confirmPaidCheckbox" type="checkbox" />
+            <span id="confirmPaidLabel">I have paid the exact total fee of ₹400 using this QR code.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="payment-note" id="paymentNote">
+        Online payment selected: Pay the exact total fee via QR code and enter your 12-digit UTR + screenshot to complete registration.
+      </div>
+
+      <div class="error-msg" id="paymentError" hidden></div>
+
+      <div class="verify-actions">
+        <button type="button" class="btn-edit" id="btnBackToVerify">← Back</button>
+        <button type="button" class="btn-confirm" id="btnConfirmPayment" disabled>Confirm &amp; Register</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const FEE_PER_PERSON = 200;
     const FEE_RULE = "Registration fee is ₹200 per person.";
+    const UPI_ID = "ht3991214-1@ok"; // Replace with your actual UPI ID
+    const PAYEE_NAME = "Aarohan 3.0";
 
     function escapeAttr(val) {
       return String(val ?? "")
@@ -475,6 +731,27 @@
         .replace(/"/g, "&quot;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
+    }
+
+    function buildUpiUrl(totalFee, gameName) {
+      const params = new URLSearchParams({
+        pa: UPI_ID,
+        pn: PAYEE_NAME,
+        am: String(totalFee),
+        cu: "INR",
+        tn: `Aarohan 3.0 - ${gameName}`
+      });
+      return `upi://pay?${params.toString()}`;
+    }
+
+    function renderDynamicQr(totalFee, gameName) {
+      const upiUrl = buildUpiUrl(totalFee, gameName);
+      const upiBtn = document.getElementById("upiDeepLinkBtn");
+      const box = document.getElementById("dynamicQrBox");
+      if (upiBtn) upiBtn.href = upiUrl;
+
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+      box.innerHTML = `<img src="${escapeAttr(qrApiUrl)}" alt="Dynamic UPI QR Code" onerror="this.src='payment-qr.jpeg';" />`;
     }
 
     document.getElementById("btnBack").addEventListener("click", () => {
@@ -746,7 +1023,6 @@
       const cards = [...participantsContainer.querySelectorAll(".participant-card")];
       return cards.map((card) => ({
         name: card.querySelector('[data-field="name"]')?.value ?? "",
-        fatherName: card.querySelector('[data-field="fatherName"]')?.value ?? "",
         surname: card.querySelector('[data-field="surname"]')?.value ?? "",
         email: card.querySelector('[data-field="email"]')?.value ?? "",
         phone: card.querySelector('[data-field="phone"]')?.value ?? "",
@@ -789,10 +1065,6 @@
               <div class="field">
                 <label for="name_${i}">Name<span class="req">*</span></label>
                 <input id="name_${i}" data-field="name" type="text" placeholder="Enter name" value="${escapeAttr(d.name)}" required />
-              </div>
-              <div class="field">
-                <label for="fatherName_${i}">Father's Name<span class="req">*</span></label>
-                <input id="fatherName_${i}" data-field="fatherName" type="text" placeholder="Enter father's name" value="${escapeAttr(d.fatherName)}" required />
               </div>
               <div class="field">
                 <label for="surname_${i}">Surname<span class="req">*</span></label>
@@ -848,27 +1120,106 @@
     const form = document.getElementById("registrationForm");
     const errorMsg = document.getElementById("errorMsg");
     const receiptBox = document.getElementById("receiptBox");
+    const verifyModal = document.getElementById("verifyModal");
+    const verifySummary = document.getElementById("verifySummary");
+    const btnEditDetails = document.getElementById("btnEditDetails");
+    const btnFinalRegister = document.getElementById("btnFinalRegister");
+
+    const paymentModal = document.getElementById("paymentModal");
+    const paymentAmountSub = document.getElementById("paymentAmountSub");
+    const paymentNote = document.getElementById("paymentNote");
+    const paymentMethodInput = document.getElementById("paymentMethodInput");
+    const qrPanel = document.getElementById("qrPanel");
+    const qrPayTitle = document.getElementById("qrPayTitle");
+    const utrInput = document.getElementById("utrInput");
+    const paymentScreenshot = document.getElementById("paymentScreenshot");
+    const confirmPaidCheckbox = document.getElementById("confirmPaidCheckbox");
+    const confirmPaidLabel = document.getElementById("confirmPaidLabel");
+    const paymentError = document.getElementById("paymentError");
+    const btnBackToVerify = document.getElementById("btnBackToVerify");
+    const btnConfirmPayment = document.getElementById("btnConfirmPayment");
+    const payOptionButtons = [...document.querySelectorAll(".pay-option")];
+
+    let pendingPayload = null;
+    let selectedPaymentMethod = "Online";
+
+    function isOnlinePaymentReady() {
+      const utrValid = /^[0-9]{12}$/.test(utrInput.value.trim());
+      const hasScreenshot = Boolean(paymentScreenshot.files && paymentScreenshot.files.length > 0);
+      return utrValid && hasScreenshot && confirmPaidCheckbox.checked;
+    }
+
+    function updateConfirmButtonState() {
+      paymentError.hidden = true;
+      if (selectedPaymentMethod === "Online") {
+        btnConfirmPayment.disabled = !isOnlinePaymentReady();
+      } else {
+        btnConfirmPayment.disabled = false;
+      }
+    }
+
+    function syncPaymentUI() {
+      payOptionButtons.forEach((btn) => {
+        const isActive = btn.dataset.method === selectedPaymentMethod;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-checked", String(isActive));
+      });
+      paymentMethodInput.value = selectedPaymentMethod;
+
+      if (selectedPaymentMethod === "Online") {
+        qrPanel.hidden = false;
+        paymentNote.textContent =
+          "Online payment selected: Pay the exact total fee via QR code and enter your 12-digit UTR + screenshot to complete registration.";
+      } else {
+        qrPanel.hidden = true;
+        paymentNote.textContent =
+          "Cash payment selected: Pay the registration fee in cash at the M.A.B. College registration desk on event day.";
+      }
+
+      updateConfirmButtonState();
+    }
+
+    payOptionButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedPaymentMethod = btn.dataset.method;
+        syncPaymentUI();
+      });
+    });
+
+    utrInput.addEventListener("input", () => {
+      utrInput.value = utrInput.value.replace(/\D/g, "").slice(0, 12);
+      updateConfirmButtonState();
+    });
+    paymentScreenshot.addEventListener("change", updateConfirmButtonState);
+    confirmPaidCheckbox.addEventListener("change", updateConfirmButtonState);
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       errorMsg.hidden = true;
       receiptBox.hidden = true;
 
-      const participants = snapshotCurrentValues();
+      const participants = snapshotCurrentValues().map((p) => ({
+        name: p.name.trim(),
+        surname: p.surname.trim(),
+        email: p.email.trim(),
+        phone: p.phone.trim(),
+        course: p.course.trim()
+      }));
+
       for (let i = 0; i < participants.length; i++) {
         const p = participants[i];
         const label = participants.length > 1 ? `Participant ${i + 1}` : "Participant";
-        if (!p.name.trim() || !p.fatherName.trim() || !p.surname.trim()) {
-          errorMsg.textContent = `${label}: Name, Father's Name, and Surname are required.`;
+        if (!p.name || !p.surname) {
+          errorMsg.textContent = `${label}: Name and Surname are required.`;
           errorMsg.hidden = false;
           return;
         }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim())) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) {
           errorMsg.textContent = `${label}: Please enter a valid Email ID.`;
           errorMsg.hidden = false;
           return;
         }
-        if (!/^[0-9]{10}$/.test(p.phone.trim())) {
+        if (!/^[0-9]{10}$/.test(p.phone)) {
           errorMsg.textContent = `${label}: Please enter a valid 10-digit Phone Number.`;
           errorMsg.hidden = false;
           return;
@@ -881,18 +1232,87 @@
       }
 
       const totalFee = participants.length * FEE_PER_PERSON;
+      pendingPayload = { gameName: displayGame, participants, totalFee };
+
+      const itemsHtml = participants
+        .map(
+          (p, idx) => `
+            <li>
+              <strong>P${idx + 1}:</strong> ${escapeAttr(p.name)} ${escapeAttr(p.surname)}
+              (${escapeAttr(p.course)})<br />
+              <span style="color:rgba(255,255,255,0.72);">${escapeAttr(p.email)} · ${escapeAttr(p.phone)}</span>
+            </li>
+          `
+        )
+        .join("");
+
+      verifySummary.innerHTML = `
+        <div><strong>Game:</strong> ${escapeAttr(displayGame)}</div>
+        <div><strong>Participants:</strong> ${participants.length}</div>
+        <div><strong>Total Payable Fee:</strong> ₹${totalFee} (${participants.length} × ₹${FEE_PER_PERSON})</div>
+        <ul class="verify-list">${itemsHtml}</ul>
+      `;
+
+      verifyModal.hidden = false;
+    });
+
+    btnEditDetails.addEventListener("click", () => {
+      verifyModal.hidden = true;
+    });
+
+    btnFinalRegister.addEventListener("click", () => {
+      if (!pendingPayload) return;
+      verifyModal.hidden = true;
+      paymentAmountSub.textContent = `Total Payable Fee: ₹${pendingPayload.totalFee} (${pendingPayload.participants.length} × ₹${FEE_PER_PERSON})`;
+      qrPayTitle.textContent = `Scan & Pay ₹${pendingPayload.totalFee}`;
+      confirmPaidLabel.textContent = `I have paid the exact total fee of ₹${pendingPayload.totalFee} using this QR code.`;
+      renderDynamicQr(pendingPayload.totalFee, pendingPayload.gameName);
+      syncPaymentUI();
+      paymentModal.hidden = false;
+    });
+
+    btnBackToVerify.addEventListener("click", () => {
+      paymentModal.hidden = true;
+      verifyModal.hidden = false;
+    });
+
+    btnConfirmPayment.addEventListener("click", () => {
+      if (!pendingPayload) return;
+
+      if (selectedPaymentMethod === "Online" && !isOnlinePaymentReady()) {
+        paymentError.textContent =
+          "Please pay the exact fee via QR code, enter the 12-digit UTR number, upload the screenshot, and tick the confirmation box.";
+        paymentError.hidden = false;
+        return;
+      }
+
+      const { gameName, participants, totalFee } = pendingPayload;
+      const regId = `AR3-${Date.now().toString().slice(-6)}`;
+      const utrValue = utrInput.value.trim();
+      const paymentStatus =
+        selectedPaymentMethod === "Online"
+          ? `Online (UTR: ${utrValue})`
+          : "Cash (Pay at Desk)";
+
       const listHtml = participants
-        .map((p, idx) => `<li><strong>P${idx + 1}:</strong> ${escapeAttr(p.name)} ${escapeAttr(p.fatherName)} ${escapeAttr(p.surname)} (${escapeAttr(p.course)}) — ${escapeAttr(p.phone)}</li>`)
+        .map(
+          (p, idx) =>
+            `<li><strong>P${idx + 1}:</strong> ${escapeAttr(p.name)} ${escapeAttr(p.surname)} (${escapeAttr(p.course)}) — ${escapeAttr(p.phone)}</li>`
+        )
         .join("");
 
       receiptBox.innerHTML = `
-        <h3>Registration Summary Ready</h3>
-        <div><strong>Game:</strong> ${escapeAttr(displayGame)}</div>
+        <h3>Final Registration Confirmed</h3>
+        <div><strong>Registration ID:</strong> ${regId}</div>
+        <div><strong>Game:</strong> ${escapeAttr(gameName)}</div>
         <div><strong>Participants:</strong> ${participants.length}</div>
-        <div><strong>Total Fee:</strong> ₹${totalFee} (${participants.length} × ₹200)</div>
+        <div><strong>Payment Method:</strong> ${escapeAttr(paymentStatus)}</div>
+        <div><strong>Total Fee:</strong> ₹${totalFee} (${participants.length} × ₹${FEE_PER_PERSON})</div>
         <ul style="margin:0.5rem 0 0;padding-left:1.2rem;">${listHtml}</ul>
       `;
       receiptBox.hidden = false;
+      paymentModal.hidden = true;
+      receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
     // Gold Aurora Waves + Rotating Geometric Rings

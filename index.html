@@ -55,11 +55,14 @@ footer{background:var(--navy);color:#cfcaf5;text-align:center;padding:28px 20px 
 .rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .sp{animation:bst .85s ease-out forwards}@keyframes bst{to{transform:translate(var(--dx),var(--dy)) rotate(420deg) scale(.3);opacity:0}}
+.nav-actions{display:flex;gap:10px;align-items:center}
+nav .btn{padding:8px 18px}
 }
 </style>
 </head>
 <body>
-<nav><b class="disp">आरोहण 3.0</b><a class="btn" href="HH.HTML">Register</a></nav>
+<nav><b class="disp">आरोहण 3.0</b><div class="nav-actions"><a class="btn alt" href="admin.html">Admin</a><a class="btn" href="HH.HTML">Register</a></div></nav>
+
 
 <div id="bar"></div>
 <header class="hero">
@@ -159,6 +162,7 @@ footer{background:var(--navy);color:#cfcaf5;text-align:center;padding:28px 20px 
   <div><b class="disp" data-to="3">3</b><span>colleges</span></div>
   <div><b class="disp" data-to="1">1</b><span>campus</span></div>
 </div>
+
 
 <section>
   <div class="host">

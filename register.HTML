@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Registration – Business Battle | आरोहण 3.0</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg-page: #0b0914;
@@ -719,6 +720,23 @@
     </div>
   </div>
 
+  <!-- Step 3 Modal: QR Entry Pass -->
+  <div class="verify-backdrop" id="qrPassModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrPassTitle">
+    <div class="verify-modal">
+      <h3 id="qrPassTitle">QR Entry Pass</h3>
+      <p class="verify-sub">Event na divse desk par aa QR pass batavo.</p>
+      <div id="qrPassBadge" style="display:inline-block; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800; margin-bottom:10px;"></div>
+      <div id="qrPassDetails" style="font-size:0.9rem; line-height:1.6; margin-bottom:0.9rem;"></div>
+      <div style="background:#fff; padding:12px; border-radius:12px; display:inline-block; margin-bottom:1rem;">
+        <div id="qrPassCanvas"></div>
+      </div>
+      <div class="verify-actions">
+        <button type="button" class="btn-edit" id="btnDownloadQrPass">Download QR</button>
+        <button type="button" class="btn-confirm" id="btnCloseQrPass">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const FEE_PER_PERSON = 200;
     const FEE_RULE = "Registration fee is ₹200 per person.";
@@ -1312,6 +1330,21 @@
       `;
       receiptBox.hidden = false;
       paymentModal.hidden = true;
+
+      const existingRegs = JSON.parse(localStorage.getItem("arohan3_registrations") || "[]");
+      existingRegs.unshift({
+        regId,
+        game: gameName,
+        participants,
+        participantCount: participants.length,
+        totalFee,
+        paymentMethod: paymentStatus,
+        cashCollected: selectedPaymentMethod === "Online",
+        checkedIn: false,
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem("arohan3_registrations", JSON.stringify(existingRegs));
+
       receiptBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
@@ -1415,6 +1448,100 @@
       resizeCanvas();
       if (prefersReducedMotion) render();
     });
+
+    (function attachQrPassWithoutTouchingOldCode() {
+      const confirmBtn = document.getElementById("btnConfirmPayment");
+      const passModal = document.getElementById("qrPassModal");
+      const badgeEl = document.getElementById("qrPassBadge");
+      const passDetails = document.getElementById("qrPassDetails");
+      const passQrBox = document.getElementById("qrPassCanvas");
+      const btnDownload = document.getElementById("btnDownloadQrPass");
+      const btnClose = document.getElementById("btnCloseQrPass");
+
+      if (!confirmBtn || !passModal || typeof QRCode === "undefined") return;
+
+      confirmBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          const receipt = document.getElementById("receiptBox");
+          if (!receipt || receipt.hidden) return;
+
+          const cards = [...document.querySelectorAll("#participantsContainer .participant-card")];
+          const members = cards.map((card, i) => {
+            const name = card.querySelector('[data-field="name"]')?.value?.trim() || "";
+            const surname = card.querySelector('[data-field="surname"]')?.value?.trim() || "";
+            const course = card.querySelector('[data-field="course"]')?.value?.trim() || "";
+            const phone = card.querySelector('[data-field="phone"]')?.value?.trim() || "";
+            return `P${i + 1}: ${name} ${surname} (${course}) - ${phone}`;
+          });
+
+          const game = document.getElementById("selectedGame")?.value || "Business Battle";
+          const totalFee = document.getElementById("totalFeeInput")?.value || "400";
+          const payMethod = document.getElementById("paymentMethodInput")?.value || "Online";
+          const utrVal = document.getElementById("utrInput")?.value?.trim() || "";
+          const regText = receipt.innerText || "";
+          const regIdMatch = regText.match(/AR3-\d+/);
+          const regId = regIdMatch ? regIdMatch[0] : "AR3-PASS";
+
+          const isOnline = String(payMethod).toLowerCase().includes("online");
+          const paymentLabel = isOnline ? `Online (UTR: ${utrVal || "N/A"})` : "Cash (Pay at Desk)";
+
+          if (badgeEl) {
+            if (isOnline) {
+              badgeEl.textContent = "ONLINE PAID · VERIFY UTR";
+              badgeEl.style.background = "rgba(34, 197, 94, 0.18)";
+              badgeEl.style.border = "1px solid rgba(34, 197, 94, 0.65)";
+              badgeEl.style.color = "#86efac";
+            } else {
+              badgeEl.textContent = `CASH DUE AT DESK · ₹${totalFee}`;
+              badgeEl.style.background = "rgba(245, 158, 11, 0.2)";
+              badgeEl.style.border = "1px solid rgba(245, 158, 11, 0.7)";
+              badgeEl.style.color = "#fde68a";
+            }
+          }
+
+          const qrData = [
+            "AROHAN 3.0 - ENTRY PASS",
+            `Pass ID: ${regId}`,
+            `Event: ${game}`,
+            `Payment: ${paymentLabel}`,
+            `Fee: Rs.${totalFee}`,
+            ...members
+          ].join("\n");
+
+          passDetails.innerHTML = `
+            <div><strong>Pass ID:</strong> ${regId}</div>
+            <div><strong>Event:</strong> ${game}</div>
+            <div><strong>Payment:</strong> ${paymentLabel} · <strong>Fee:</strong> ₹${totalFee}</div>
+            <div>${members.join("<br>")}</div>
+          `;
+
+          passQrBox.innerHTML = "";
+          new QRCode(passQrBox, {
+            text: qrData,
+            width: 190,
+            height: 190,
+            correctLevel: QRCode.CorrectLevel.M
+          });
+
+          passModal.hidden = false;
+        }, 80);
+      });
+
+      btnDownload?.addEventListener("click", () => {
+        const img = passQrBox.querySelector("img");
+        const canvas = passQrBox.querySelector("canvas");
+        const src = img ? img.src : canvas?.toDataURL("image/png");
+        if (!src) return;
+        const a = document.createElement("a");
+        a.download = "Arohan_Entry_Pass_QR.png";
+        a.href = src;
+        a.click();
+      });
+
+      btnClose?.addEventListener("click", () => {
+        passModal.hidden = true;
+      });
+    })();
   </script>
 </body>
 </html>

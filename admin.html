@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel – आरोहण 3.0</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0914;
+      --card: #141122;
+      --gold: #f0be2d;
+      --gold-dark: #b98a12;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.68);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, rgba(240, 190, 45, 0.15), transparent 55%), var(--bg);
+      color: var(--text);
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 0.2rem;
+    }
+
+    h1 { margin: 0; font-size: 1.7rem; }
+
+    .actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+
+    .btn {
+      padding: 0.62rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #14111a;
+      border: none;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .stat-card small { color: var(--muted); font-size: 0.78rem; display: block; }
+    .stat-card strong { font-size: 1.45rem; color: var(--gold); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    input, select {
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    input { flex: 1; min-width: 180px; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { color: var(--gold); font-size: 0.78rem; text-transform: uppercase; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.55); }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.6); }
+    .badge-bad { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6); }
+
+    #reader {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 190, 45, 0.35);
+      background: #080610;
+      min-height: 220px;
+      margin-bottom: 0.75rem;
+    }
+
+    .verify-box {
+      margin-top: 0.8rem;
+      padding: 0.85rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <p class="eyebrow">आरोहण 3.0 · Event Control</p>
+        <h1>Registration &amp; QR Admin Panel</h1>
+      </div>
+      <div class="actions">
+        <a class="btn" href="register.HTML">+ New Registration</a>
+        <button class="btn" id="btnExportCsv" type="button">Export CSV</button>
+        <button class="btn" id="btnClearAll" type="button">Clear All</button>
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="stat-card"><small>Total Registrations</small><strong id="statRegs">0</strong></div>
+      <div class="stat-card"><small>Total Participants</small><strong id="statMembers">0</strong></div>
+      <div class="stat-card"><small>Online Collected</small><strong id="statOnline">₹0</strong></div>
+      <div class="stat-card"><small>Cash Due / Collected</small><strong id="statCash">₹0 / ₹0</strong></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search ID, Name, Phone, Game..." />
+          <select id="filterGame">
+            <option value="">All Games</option>
+          </select>
+          <select id="filterPay">
+            <option value="">All Payments</option>
+            <option value="Online">Online</option>
+            <option value="Cash Due">Cash Due</option>
+            <option value="Cash Collected">Cash Collected</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID &amp; Game</th>
+                <th>Participants</th>
+                <th>Payment</th>
+                <th>Fee</th>
+                <th>Entry</th>
+              </tr>
+            </thead>
+            <tbody id="regTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 0.65rem; font-size:1.05rem; color:var(--gold);">QR Pass Verification</h2>
+        <div class="toolbar">
+          <button class="btn btn-gold" id="btnStartScan" type="button">Start Camera</button>
+          <button class="btn" id="btnStopScan" type="button" disabled>Stop</button>
+          <input id="qrFileInput" type="file" accept="image/*" style="min-width:120px;" />
+        </div>
+        <div id="reader"></div>
+
+        <div class="toolbar">
+          <input id="manualIdInput" type="text" placeholder="Verify ID manually (e.g. AR3-031390)" />
+          <button class="btn btn-gold" id="btnVerifyManual" type="button">Verify</button>
+        </div>
+
+        <div class="verify-box" id="verifyBox">Scan a QR pass or enter a Registration ID to verify.</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const REG_KEY = "arohan3_registrations";
+    const scanner = new Html5Qrcode("reader");
+    let scanning = false;
+
+    const regTableBody = document.getElementById("regTableBody");
+    const searchInput = document.getElementById("searchInput");
+    const filterGame = document.getElementById("filterGame");
+    const filterPay = document.getElementById("filterPay");
+    const verifyBox = document.getElementById("verifyBox");
+
+    function loadRegs() {
+      try { return JSON.parse(localStorage.getItem(REG_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveRegs(list) {
+      localStorage.setItem(REG_KEY, JSON.stringify(list));
+      renderAll();
+    }
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function getPayCategory(r) {
+      if (String(r.paymentMethod || "").toLowerCase().includes("online")) return "Online";
+      return r.cashCollected ? "Cash Collected" : "Cash Due";
+    }
+
+    function renderStats(list) {
+      const members = list.reduce((sum, r) => sum + (Number(r.participantCount) || r.participants?.length || 1), 0);
+      const onlineAmt = list.filter((r) => getPayCategory(r) === "Online").reduce((s, r) => s + (Number(r.totalFee) || 0), 0);
+      const cashDueAmt = list.filter((r) => getPayCategory(r) === "Cash Due").reduce((s, r) => s + (Number(r.totalFee) || 0), 0);
+      const cashDoneAmt = list.filter((r) => getPayCategory(r) === "Cash Collected").reduce((s, r) => s + (Number(r.totalFee) || 0), 0);
+
+      document.getElementById("statRegs").textContent = String(list.length);
+      document.getElementById("statMembers").textContent = String(members);
+      document.getElementById("statOnline").textContent = `₹${onlineAmt}`;
+      document.getElementById("statCash").textContent = `₹${cashDueAmt} / ₹${cashDoneAmt}`;
+    }
+
+    function renderGameFilter(list) {
+      const current = filterGame.value;
+      const games = [...new Set(list.map((r) => r.game).filter(Boolean))];
+      filterGame.innerHTML = `<option value="">All Games</option>` + games.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
+      filterGame.value = current;
+    }
+
+    function renderTable() {
+      const list = loadRegs();
+      renderStats(list);
+      renderGameFilter(list);
+
+      const q = searchInput.value.trim().toLowerCase();
+      const g = filterGame.value;
+      const p = filterPay.value;
+
+      const filtered = list.filter((r) => {
+        const cat = getPayCategory(r);
+        if (g && r.game !== g) return false;
+        if (p && cat !== p) return false;
+        if (!q) return true;
+        const blob = `${r.regId} ${r.game} ${r.paymentMethod} ${(r.participants || []).map((x) => `${x.name} ${x.surname} ${x.phone}`).join(" ")}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!filtered.length) {
+        regTableBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No registrations found.</td></tr>`;
+        return;
+      }
+
+      regTableBody.innerHTML = filtered.map((r) => {
+        const cat = getPayCategory(r);
+        const badgeClass = cat === "Cash Due" ? "badge-warn" : "badge-ok";
+        const membersHtml = (r.participants || []).map((m, i) => `<div>P${i + 1}: ${esc(m.name)} ${esc(m.surname)} (${esc(m.course)}) · ${esc(m.phone)}</div>`).join("");
+        return `
+          <tr>
+            <td><strong>${esc(r.regId)}</strong><br><span style="color:var(--muted);">${esc(r.game)}</span></td>
+            <td>${membersHtml}</td>
+            <td>
+              <span class="badge ${badgeClass}">${esc(cat)}</span><br>
+              <span style="color:var(--muted); font-size:0.78rem;">${esc(r.paymentMethod)}</span>
+            </td>
+            <td><strong>₹${esc(r.totalFee)}</strong></td>
+            <td>
+              ${r.checkedIn ? `<span class="badge badge-ok">Checked In</span>` : `<button class="btn" onclick="checkInById('${esc(r.regId)}')">Verify In</button>`}
+              ${cat === "Cash Due" ? `<button class="btn btn-gold" style="margin-top:4px;" onclick="collectCashById('${esc(r.regId)}')">Cash Paid</button>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.checkInById = function (regId) {
+      const list = loadRegs().map((r) => r.regId === regId ? { ...r, checkedIn: true, checkedInAt: new Date().toLocaleTimeString() } : r);
+      saveRegs(list);
+    };
+
+    window.collectCashById = function (regId) {
+      const list = loadRegs().map((r) => r.regId === regId ? { ...r, cashCollected: true, checkedIn: true, checkedInAt: r.checkedInAt || new Date().toLocaleTimeString() } : r);
+      saveRegs(list);
+    };
+
+    function verifyPassValue(raw) {
+      const matchId = String(raw || "").match(/AR3-\d+/i)?.[0]?.toUpperCase() || String(raw || "").trim().toUpperCase();
+      const list = loadRegs();
+      const found = list.find((r) => String(r.regId).toUpperCase() === matchId);
+
+      if (!found) {
+        verifyBox.innerHTML = `<span class="badge badge-bad">NOT FOUND</span><br>No registration found for <strong>${esc(matchId || raw)}</strong>.`;
+        return;
+      }
+
+      const cat = getPayCategory(found);
+      const badgeClass = cat === "Cash Due" ? "badge-warn" : "badge-ok";
+      const members = (found.participants || []).map((m, i) => `<li>P${i + 1}: ${esc(m.name)} ${esc(m.surname)} (${esc(m.course)}) — ${esc(m.phone)}</li>`).join("");
+
+      verifyBox.innerHTML = `
+        <span class="badge badge-ok">REGISTERED</span>
+        <span class="badge ${badgeClass}" style="margin-left:6px;">${esc(cat)}</span>
+        <div style="margin-top:0.5rem;"><strong>ID:</strong> ${esc(found.regId)} · <strong>Game:</strong> ${esc(found.game)}</div>
+        <div><strong>Payment:</strong> ${esc(found.paymentMethod)} · <strong>Fee:</strong> ₹${esc(found.totalFee)}</div>
+        <div><strong>Entry Status:</strong> ${found.checkedIn ? `Checked In (${esc(found.checkedInAt || "")})` : "Not Checked In Yet"}</div>
+        <ul style="margin:0.4rem 0 0.65rem; padding-left:1.1rem;">${members}</ul>
+        <div class="toolbar" style="margin:0;">
+          ${!found.checkedIn ? `<button class="btn" onclick="checkInById('${esc(found.regId)}'); verifyPassValue('${esc(found.regId)}');">Mark Checked In</button>` : ""}
+          ${cat === "Cash Due" ? `<button class="btn btn-gold" onclick="collectCashById('${esc(found.regId)}'); verifyPassValue('${esc(found.regId)}');">Collect Cash &amp; Check In</button>` : ""}
+        </div>
+      `;
+    }
+
+    document.getElementById("btnVerifyManual").addEventListener("click", () => verifyPassValue(document.getElementById("manualIdInput").value));
+
+    document.getElementById("btnStartScan").addEventListener("click", async () => {
+      if (scanning) return;
+      await scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 210, height: 210 } }, async (text) => {
+        await scanner.stop();
+        scanning = false;
+        document.getElementById("btnStartScan").disabled = false;
+        document.getElementById("btnStopScan").disabled = true;
+        verifyPassValue(text);
+      }, () => {});
+      scanning = true;
+      document.getElementById("btnStartScan").disabled = true;
+      document.getElementById("btnStopScan").disabled = false;
+    });
+
+    document.getElementById("btnStopScan").addEventListener("click", async () => {
+      if (!scanning) return;
+      await scanner.stop();
+      scanning = false;
+      document.getElementById("btnStartScan").disabled = false;
+      document.getElementById("btnStopScan").disabled = true;
+    });
+
+    document.getElementById("qrFileInput").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const text = await scanner.scanFile(f, true);
+        verifyPassValue(text);
+      } catch {
+        verifyBox.innerHTML = `<span class="badge badge-bad">ERROR</span> Could not read QR from image.`;
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const list = loadRegs();
+      const rows = [["Reg ID", "Game", "Participants", "Payment Method", "Payment Status", "Fee", "Checked In"]];
+      list.forEach((r) => rows.push([
+        r.regId,
+        r.game,
+        (r.participants || []).map((m) => `${m.name} ${m.surname} (${m.phone})`).join(" | "),
+        r.paymentMethod,
+        getPayCategory(r),
+        r.totalFee,
+        r.checkedIn ? "Yes" : "No"
+      ]));
+      const csv = rows.map((row) => row.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "Arohan3_Registrations.csv";
+      a.click();
+    });
+
+    document.getElementById("btnClearAll").addEventListener("click", () => {
+      if (confirm("Delete all saved registration records on this browser?")) {
+        localStorage.removeItem(REG_KEY);
+        renderAll();
+      }
+    });
+
+    [searchInput, filterGame, filterPay].forEach((el) => el.addEventListener("input", renderTable));
+
+    function renderAll() { renderTable(); }
+    renderAll();
+  </script>
+</body>
+</html>

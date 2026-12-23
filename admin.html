@@ -66,6 +66,8 @@
       text-decoration: none;
     }
 
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
     .btn-gold {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
       color: #14111a;
@@ -119,6 +121,8 @@
       font-size: 0.88rem;
     }
 
+    select option { background: #141122; color: #ffffff; }
+
     input { flex: 1; min-width: 180px; }
 
     .table-wrap { overflow-x: auto; }
@@ -158,7 +162,18 @@
       border: 1px solid rgba(240, 190, 45, 0.35);
       background: #080610;
       min-height: 220px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    #snapPreview {
+      display: none;
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #080610;
+      margin-bottom: 0.65rem;
     }
 
     .verify-box {
@@ -183,6 +198,7 @@
       <div>
         <p class="eyebrow">आरोहण 3.0 · Event Control</p>
         <h1>Registration &amp; QR Admin Panel</h1>
+        <small id="syncStatus" style="color:var(--muted);">Sync: Connecting to Firebase...</small>
       </div>
       <div class="actions">
         <a class="btn" href="register.HTML">+ New Registration</a>
@@ -232,45 +248,85 @@
       <section class="card">
         <h2 style="margin:0 0 0.65rem; font-size:1.05rem; color:var(--gold);">QR Pass Verification</h2>
         <div class="toolbar">
+          <select id="cameraSelect" aria-label="Select Camera" style="flex:1; min-width:160px;">
+            <option value="">Auto (Back Camera)</option>
+          </select>
           <button class="btn btn-gold" id="btnStartScan" type="button">Start Camera</button>
           <button class="btn" id="btnStopScan" type="button" disabled>Stop</button>
-          <input id="qrFileInput" type="file" accept="image/*" style="min-width:120px;" />
+        </div>
+        <div class="toolbar">
+          <input id="qrFileInput" type="file" accept="image/*" capture="environment" style="min-width:120px;" />
         </div>
         <div id="reader"></div>
+        <img id="snapPreview" alt="Captured QR snapshot" />
 
         <div class="toolbar">
-          <input id="manualIdInput" type="text" placeholder="Verify ID manually (e.g. AR3-031390)" />
+          <input id="manualIdInput" type="text" placeholder="Verify ID manually (or click Verify to snap QR)" />
           <button class="btn btn-gold" id="btnVerifyManual" type="button">Verify</button>
         </div>
 
-        <div class="verify-box" id="verifyBox">Scan a QR pass or enter a Registration ID to verify.</div>
+        <div class="verify-box" id="verifyBox">Scan a QR pass, click Verify to snap photo, or enter a Registration ID.</div>
       </section>
     </div>
   </div>
 
-  <script>
-    const REG_KEY = "arohan3_registrations";
-    const scanner = new Html5Qrcode("reader");
-    let scanning = false;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import {
+      getFirestore, collection, doc, getDoc, setDoc,
+      onSnapshot, getDocs, deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    const firebaseConfig = {
+      apiKey: "AIzaSyB03yEesfSYyY2l08ED-xix9m4j6frMUwQ",
+      authDomain: "aarohan3-b9fbe.firebaseapp.com",
+      projectId: "aarohan3-b9fbe",
+      storageBucket: "aarohan3-b9fbe.firebasestorage.app",
+      messagingSenderId: "654996356595",
+      appId: "1:654996356595:web:cd26701c7110c4f1286686",
+      measurementId: "G-1Y3J08M6V1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch {}
+    const db = getFirestore(app);
+
+    const REG_KEY = "arohan3_registrations";
+    const COL_NAME = "registrations";
+
+    let regsCache = loadLocalRegs();
+    let activeVerifyId = null;
+
+    const syncStatus = document.getElementById("syncStatus");
     const regTableBody = document.getElementById("regTableBody");
     const searchInput = document.getElementById("searchInput");
     const filterGame = document.getElementById("filterGame");
     const filterPay = document.getElementById("filterPay");
     const verifyBox = document.getElementById("verifyBox");
+    const cameraSelect = document.getElementById("cameraSelect");
+    const btnStartScan = document.getElementById("btnStartScan");
+    const btnStopScan = document.getElementById("btnStopScan");
+    const btnVerifyManual = document.getElementById("btnVerifyManual");
+    const snapPreview = document.getElementById("snapPreview");
 
-    function loadRegs() {
+    const scanner = new Html5Qrcode("reader");
+    let scanning = false;
+    let snapPreviewUrl = null;
+
+    function loadLocalRegs() {
       try { return JSON.parse(localStorage.getItem(REG_KEY) || "[]"); }
       catch { return []; }
     }
 
-    function saveRegs(list) {
+    function saveLocalRegs(list) {
       localStorage.setItem(REG_KEY, JSON.stringify(list));
-      renderAll();
     }
 
     function esc(v) {
-      return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+      return String(v ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
     }
 
     function getPayCategory(r) {
@@ -298,7 +354,7 @@
     }
 
     function renderTable() {
-      const list = loadRegs();
+      const list = regsCache;
       renderStats(list);
       renderGameFilter(list);
 
@@ -323,7 +379,9 @@
       regTableBody.innerHTML = filtered.map((r) => {
         const cat = getPayCategory(r);
         const badgeClass = cat === "Cash Due" ? "badge-warn" : "badge-ok";
-        const membersHtml = (r.participants || []).map((m, i) => `<div>P${i + 1}: ${esc(m.name)} ${esc(m.surname)} (${esc(m.course)}) · ${esc(m.phone)}</div>`).join("");
+        const membersHtml = (r.participants || []).map((m, i) =>
+          `<div>P${i + 1}: ${esc(m.name)} ${esc(m.surname)} (${esc(m.course)}) · ${esc(m.phone)}</div>`
+        ).join("");
         return `
           <tr>
             <td><strong>${esc(r.regId)}</strong><br><span style="color:var(--muted);">${esc(r.game)}</span></td>
@@ -334,82 +392,256 @@
             </td>
             <td><strong>₹${esc(r.totalFee)}</strong></td>
             <td>
-              ${r.checkedIn ? `<span class="badge badge-ok">Checked In</span>` : `<button class="btn" onclick="checkInById('${esc(r.regId)}')">Verify In</button>`}
-              ${cat === "Cash Due" ? `<button class="btn btn-gold" style="margin-top:4px;" onclick="collectCashById('${esc(r.regId)}')">Cash Paid</button>` : ""}
+              ${r.checkedIn
+                ? `<span class="badge badge-ok">Checked In</span>`
+                : `<button class="btn" data-checkin="${esc(r.regId)}">Verify In</button>`}
+              ${cat === "Cash Due"
+                ? `<button class="btn btn-gold" style="margin-top:4px;" data-cash="${esc(r.regId)}">Cash Paid</button>`
+                : ""}
             </td>
           </tr>
         `;
       }).join("");
     }
 
-    window.checkInById = function (regId) {
-      const list = loadRegs().map((r) => r.regId === regId ? { ...r, checkedIn: true, checkedInAt: new Date().toLocaleTimeString() } : r);
-      saveRegs(list);
-    };
+    async function updateRegistration(regId, patch) {
+      const timeNow = new Date().toLocaleTimeString();
+      const nextPatch = {
+        ...patch,
+        ...(patch.checkedIn ? { checkedInAt: patch.checkedInAt || timeNow } : {})
+      };
 
-    window.collectCashById = function (regId) {
-      const list = loadRegs().map((r) => r.regId === regId ? { ...r, cashCollected: true, checkedIn: true, checkedInAt: r.checkedInAt || new Date().toLocaleTimeString() } : r);
-      saveRegs(list);
-    };
+      regsCache = regsCache.map((r) => r.regId === regId ? { ...r, ...nextPatch } : r);
+      saveLocalRegs(regsCache);
+      renderTable();
 
-    function verifyPassValue(raw) {
-      const matchId = String(raw || "").match(/AR3-\d+/i)?.[0]?.toUpperCase() || String(raw || "").trim().toUpperCase();
-      const list = loadRegs();
-      const found = list.find((r) => String(r.regId).toUpperCase() === matchId);
+      await setDoc(doc(db, COL_NAME, regId), { regId, ...nextPatch }, { merge: true });
 
+      if (activeVerifyId === regId) {
+        await verifyPassValue(regId, { autoCheckIn: false });
+      }
+    }
+
+    function extractRegId(raw) {
+      const str = String(raw || "").trim();
+      try {
+        if (str.startsWith("http")) {
+          const u = new URL(str);
+          const param = u.searchParams.get("verify") || u.searchParams.get("id");
+          if (param) return param.trim().toUpperCase();
+        }
+      } catch {}
+      return str.match(/AR3-\d+/i)?.[0]?.toUpperCase() || str.toUpperCase();
+    }
+
+    function renderVerifyCard(found, rawId) {
       if (!found) {
-        verifyBox.innerHTML = `<span class="badge badge-bad">NOT FOUND</span><br>No registration found for <strong>${esc(matchId || raw)}</strong>.`;
+        verifyBox.innerHTML = `<span class="badge badge-bad">NOT FOUND</span><br>No registration found for <strong>${esc(rawId)}</strong>.`;
         return;
       }
 
       const cat = getPayCategory(found);
       const badgeClass = cat === "Cash Due" ? "badge-warn" : "badge-ok";
-      const members = (found.participants || []).map((m, i) => `<li>P${i + 1}: ${esc(m.name)} ${esc(m.surname)} (${esc(m.course)}) — ${esc(m.phone)}</li>`).join("");
+      const members = (found.participants || []).map((m, i) =>
+        `<li>P${i + 1}: ${esc(m.name)} ${esc(m.surname)} (${esc(m.course)}) — ${esc(m.phone)}</li>`
+      ).join("");
 
       verifyBox.innerHTML = `
-        <span class="badge badge-ok">REGISTERED</span>
+        <span class="badge badge-ok">VERIFIED</span>
         <span class="badge ${badgeClass}" style="margin-left:6px;">${esc(cat)}</span>
         <div style="margin-top:0.5rem;"><strong>ID:</strong> ${esc(found.regId)} · <strong>Game:</strong> ${esc(found.game)}</div>
         <div><strong>Payment:</strong> ${esc(found.paymentMethod)} · <strong>Fee:</strong> ₹${esc(found.totalFee)}</div>
         <div><strong>Entry Status:</strong> ${found.checkedIn ? `Checked In (${esc(found.checkedInAt || "")})` : "Not Checked In Yet"}</div>
         <ul style="margin:0.4rem 0 0.65rem; padding-left:1.1rem;">${members}</ul>
         <div class="toolbar" style="margin:0;">
-          ${!found.checkedIn ? `<button class="btn" onclick="checkInById('${esc(found.regId)}'); verifyPassValue('${esc(found.regId)}');">Mark Checked In</button>` : ""}
-          ${cat === "Cash Due" ? `<button class="btn btn-gold" onclick="collectCashById('${esc(found.regId)}'); verifyPassValue('${esc(found.regId)}');">Collect Cash &amp; Check In</button>` : ""}
+          ${!found.checkedIn ? `<button class="btn" data-checkin="${esc(found.regId)}">Mark Checked In</button>` : ""}
+          ${cat === "Cash Due" ? `<button class="btn btn-gold" data-cash="${esc(found.regId)}">Collect Cash &amp; Check In</button>` : ""}
         </div>
       `;
     }
 
-    document.getElementById("btnVerifyManual").addEventListener("click", () => verifyPassValue(document.getElementById("manualIdInput").value));
+    async function verifyPassValue(raw, opts = { autoCheckIn: true }) {
+      const regId = extractRegId(raw);
+      if (!regId) return;
 
-    document.getElementById("btnStartScan").addEventListener("click", async () => {
-      if (scanning) return;
-      await scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 210, height: 210 } }, async (text) => {
-        await scanner.stop();
-        scanning = false;
-        document.getElementById("btnStartScan").disabled = false;
-        document.getElementById("btnStopScan").disabled = true;
-        verifyPassValue(text);
-      }, () => {});
-      scanning = true;
-      document.getElementById("btnStartScan").disabled = true;
-      document.getElementById("btnStopScan").disabled = false;
-    });
+      activeVerifyId = regId;
+      document.getElementById("manualIdInput").value = regId;
 
-    document.getElementById("btnStopScan").addEventListener("click", async () => {
+      let found = regsCache.find((r) => String(r.regId).toUpperCase() === regId);
+
+      if (!found) {
+        const snap = await getDoc(doc(db, COL_NAME, regId));
+        if (snap.exists()) {
+          found = { regId, ...snap.data() };
+          regsCache = [found, ...regsCache.filter((x) => x.regId !== regId)];
+          saveLocalRegs(regsCache);
+          renderTable();
+        }
+      }
+
+      if (found && opts.autoCheckIn && !found.checkedIn) {
+        const timeNow = new Date().toLocaleTimeString();
+        found = { ...found, checkedIn: true, checkedInAt: timeNow };
+        regsCache = regsCache.map((r) => r.regId === regId ? found : r);
+        saveLocalRegs(regsCache);
+        renderTable();
+        await setDoc(doc(db, COL_NAME, regId), { checkedIn: true, checkedInAt: timeNow }, { merge: true });
+      }
+
+      renderVerifyCard(found, regId);
+    }
+
+    async function populateCameras() {
+      if (!navigator.mediaDevices?.getUserMedia) return;
+      try {
+        const devices = await Html5Qrcode.getCameras();
+        if (!devices?.length) return;
+
+        const current = cameraSelect.value;
+        cameraSelect.innerHTML = `<option value="">Auto (Back Camera)</option>` + devices.map((d, idx) =>
+          `<option value="${esc(d.id)}">${esc(d.label || `Camera ${idx + 1}`)}</option>`
+        ).join("");
+
+        if (current) {
+          cameraSelect.value = current;
+        } else {
+          const backCam = devices.find((d) => /back|rear|environment/i.test(d.label || ""));
+          if (backCam) cameraSelect.value = backCam.id;
+        }
+      } catch {}
+    }
+
+    async function stopScanner() {
       if (!scanning) return;
-      await scanner.stop();
+      try { await scanner.stop(); } catch {}
       scanning = false;
-      document.getElementById("btnStartScan").disabled = false;
-      document.getElementById("btnStopScan").disabled = true;
+      btnStartScan.disabled = false;
+      btnStopScan.disabled = true;
+    }
+
+    async function startScanner() {
+      if (scanning) return;
+
+      const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+      if (!window.isSecureContext && !isLocal) {
+        verifyBox.innerHTML = `<span class="badge badge-bad">HTTPS REQUIRED</span> Phone camera access requires <strong>HTTPS</strong> (or use <em>Choose File</em>).`;
+        return false;
+      }
+
+      const selectedId = cameraSelect.value;
+      const source = selectedId ? { deviceId: { exact: selectedId } } : { facingMode: "environment" };
+
+      try {
+        await scanner.start(
+          source,
+          { fps: 12, qrbox: { width: 220, height: 220 } },
+          async (text) => {
+            await stopScanner();
+            await verifyPassValue(text);
+          },
+          () => {}
+        );
+        scanning = true;
+        btnStartScan.disabled = true;
+        btnStopScan.disabled = false;
+        await populateCameras();
+        return true;
+      } catch (err) {
+        verifyBox.innerHTML = `<span class="badge badge-bad">CAMERA ERROR</span> ${esc(err?.message || "Allow camera permission or use HTTPS / Choose File.")}`;
+        return false;
+      }
+    }
+
+    async function captureSnapshotAndDecode() {
+      const video = document.querySelector("#reader video");
+      if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+        throw new Error("Camera preview is not ready yet.");
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+      if (!blob) throw new Error("Failed to capture photo from camera.");
+
+      if (snapPreviewUrl) URL.revokeObjectURL(snapPreviewUrl);
+      snapPreviewUrl = URL.createObjectURL(blob);
+      snapPreview.src = snapPreviewUrl;
+      snapPreview.style.display = "block";
+
+      const file = new File([blob], `qr-snapshot-${Date.now()}.jpg`, { type: "image/jpeg" });
+      return await scanner.scanFile(file, false);
+    }
+
+    document.addEventListener("click", async (e) => {
+      const checkId = e.target.closest("[data-checkin]")?.getAttribute("data-checkin");
+      if (checkId) {
+        await updateRegistration(checkId, { checkedIn: true });
+        return;
+      }
+      const cashId = e.target.closest("[data-cash]")?.getAttribute("data-cash");
+      if (cashId) {
+        await updateRegistration(cashId, { cashCollected: true, checkedIn: true });
+      }
     });
+
+    btnVerifyManual.addEventListener("click", async () => {
+      const inputEl = document.getElementById("manualIdInput");
+      const typedId = inputEl.value.trim();
+
+      if (typedId) {
+        await verifyPassValue(typedId);
+        return;
+      }
+
+      btnVerifyManual.disabled = true;
+      const wasScanning = scanning;
+      try {
+        if (!wasScanning) {
+          const started = await startScanner();
+          if (!started) return;
+          await new Promise((r) => setTimeout(r, 450));
+        }
+
+        const decodedText = await captureSnapshotAndDecode();
+        if (wasScanning) {
+          await stopScanner();
+        }
+        await verifyPassValue(decodedText);
+      } catch (err) {
+        verifyBox.innerHTML = `<span class="badge badge-bad">SNAP FAILED</span> ${esc(err?.message || "Could not read QR from photo. Hold QR closer or enter ID.")}`;
+      } finally {
+        btnVerifyManual.disabled = false;
+      }
+    });
+
+    btnStartScan.addEventListener("click", startScanner);
+    btnStopScan.addEventListener("click", stopScanner);
+
+    cameraSelect.addEventListener("change", async () => {
+      if (scanning) {
+        await stopScanner();
+        await startScanner();
+      }
+    });
+
+    window.addEventListener("pagehide", stopScanner);
 
     document.getElementById("qrFileInput").addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
       try {
+        if (snapPreviewUrl) URL.revokeObjectURL(snapPreviewUrl);
+        snapPreviewUrl = URL.createObjectURL(f);
+        snapPreview.src = snapPreviewUrl;
+        snapPreview.style.display = "block";
+
         const text = await scanner.scanFile(f, true);
-        verifyPassValue(text);
+        await verifyPassValue(text);
       } catch {
         verifyBox.innerHTML = `<span class="badge badge-bad">ERROR</span> Could not read QR from image.`;
       }
@@ -417,9 +649,8 @@
     });
 
     document.getElementById("btnExportCsv").addEventListener("click", () => {
-      const list = loadRegs();
       const rows = [["Reg ID", "Game", "Participants", "Payment Method", "Payment Status", "Fee", "Checked In"]];
-      list.forEach((r) => rows.push([
+      regsCache.forEach((r) => rows.push([
         r.regId,
         r.game,
         (r.participants || []).map((m) => `${m.name} ${m.surname} (${m.phone})`).join(" | "),
@@ -435,17 +666,38 @@
       a.click();
     });
 
-    document.getElementById("btnClearAll").addEventListener("click", () => {
-      if (confirm("Delete all saved registration records on this browser?")) {
-        localStorage.removeItem(REG_KEY);
-        renderAll();
-      }
+    document.getElementById("btnClearAll").addEventListener("click", async () => {
+      if (!confirm("Delete all saved registration records?")) return;
+      localStorage.removeItem(REG_KEY);
+      const snap = await getDocs(collection(db, COL_NAME));
+      await Promise.all(snap.docs.map((d) => deleteDoc(d.ref)));
+      regsCache = [];
+      renderTable();
     });
 
     [searchInput, filterGame, filterPay].forEach((el) => el.addEventListener("input", renderTable));
 
-    function renderAll() { renderTable(); }
-    renderAll();
+    onSnapshot(
+      collection(db, COL_NAME),
+      (snap) => {
+        syncStatus.textContent = "Sync: Firebase Firestore Live (aarohan3-b9fbe)";
+        regsCache = snap.docs.map((d) => ({ regId: d.id, ...d.data() }));
+        saveLocalRegs(regsCache);
+        renderTable();
+      },
+      (err) => {
+        syncStatus.textContent = `Sync: Local fallback (${err.code || "check Firestore rules"})`;
+        renderTable();
+      }
+    );
+
+    populateCameras();
+    renderTable();
+
+    const initialVerify = new URLSearchParams(location.search).get("verify") || new URLSearchParams(location.search).get("id");
+    if (initialVerify) {
+      verifyPassValue(initialVerify);
+    }
   </script>
 </body>
 </html>

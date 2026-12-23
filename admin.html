@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel – आरोहण 3.0</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     :root {
       --bg: #0b0914;
@@ -201,6 +202,7 @@
         <small id="syncStatus" style="color:var(--muted);">Sync: Connecting to Firebase...</small>
       </div>
       <div class="actions">
+        <button class="btn" id="btnBack" type="button">← Back</button>
         <a class="btn" href="register.HTML">+ New Registration</a>
         <button class="btn" id="btnExportCsv" type="button">Export CSV</button>
         <button class="btn" id="btnClearAll" type="button">Clear All</button>
@@ -313,6 +315,96 @@
     const scanner = new Html5Qrcode("reader");
     let scanning = false;
     let snapPreviewUrl = null;
+
+    document.getElementById("btnBack")?.addEventListener("click", () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    function makeContrastCanvas(sourceCanvas, { contrast = 1.6, invert = false, threshold = null } = {}) {
+      const canvas = document.createElement("canvas");
+      canvas.width = sourceCanvas.width;
+      canvas.height = sourceCanvas.height;
+
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(sourceCanvas, 0, 0);
+
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        let lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        lum = (lum - 128) * contrast + 128;
+        lum = Math.max(0, Math.min(255, lum));
+
+        if (invert) {
+          lum = 255 - lum;
+        }
+
+        if (threshold !== null) {
+          lum = lum >= threshold ? 255 : 0;
+        }
+
+        data[i] = lum;
+        data[i + 1] = lum;
+        data[i + 2] = lum;
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+      return { ctx, width: canvas.width, height: canvas.height };
+    }
+
+    function cropCenterSquare(videoOrCanvas, size = 640) {
+      const srcW = videoOrCanvas.videoWidth || videoOrCanvas.width;
+      const srcH = videoOrCanvas.videoHeight || videoOrCanvas.height;
+      const side = Math.min(srcW, srcH);
+      const sx = (srcW - side) / 2;
+      const sy = (srcH - side) / 2;
+
+      const cropCanvas = document.createElement("canvas");
+      cropCanvas.width = size;
+      cropCanvas.height = size;
+
+      const ctx = cropCanvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(videoOrCanvas, sx, sy, side, side, 0, 0, size, size);
+      return cropCanvas;
+    }
+
+    function scanAdminQr(source) {
+      if (!source || typeof window.jsQR !== "function") return null;
+
+      const baseCanvas =
+        source instanceof HTMLVideoElement ? cropCenterSquare(source, 640) : source;
+
+      const variants = [
+        { contrast: 1.0, invert: false, threshold: null, inversionAttempts: "dontInvert" },
+        { contrast: 1.7, invert: false, threshold: null, inversionAttempts: "dontInvert" },
+        { contrast: 2.0, invert: false, threshold: 140, inversionAttempts: "dontInvert" },
+        { contrast: 1.7, invert: true, threshold: null, inversionAttempts: "attemptBoth" },
+        { contrast: 2.0, invert: true, threshold: 135, inversionAttempts: "attemptBoth" },
+      ];
+
+      for (const v of variants) {
+        const { ctx, width, height } = makeContrastCanvas(baseCanvas, v);
+        const img = ctx.getImageData(0, 0, width, height);
+        const code = window.jsQR(img.data, width, height, {
+          inversionAttempts: v.inversionAttempts,
+        });
+
+        if (code?.data) {
+          return {
+            data: code.data,
+            variant: v,
+            location: code.location,
+          };
+        }
+      }
+
+      return null;
+    }
 
     function loadLocalRegs() {
       try { return JSON.parse(localStorage.getItem(REG_KEY) || "[]"); }
@@ -573,6 +665,11 @@
       snapPreview.src = snapPreviewUrl;
       snapPreview.style.display = "block";
 
+      const fallback = scanAdminQr(video);
+      if (fallback?.data) {
+        return fallback.data;
+      }
+
       const file = new File([blob], `qr-snapshot-${Date.now()}.jpg`, { type: "image/jpeg" });
       return await scanner.scanFile(file, false);
     }
@@ -640,8 +737,26 @@
         snapPreview.src = snapPreviewUrl;
         snapPreview.style.display = "block";
 
-        const text = await scanner.scanFile(f, true);
-        await verifyPassValue(text);
+        try {
+          const text = await scanner.scanFile(f, true);
+          await verifyPassValue(text);
+        } catch {
+          const img = new Image();
+          const url = URL.createObjectURL(f);
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = url;
+          });
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth || img.width;
+          c.height = img.naturalHeight || img.height;
+          c.getContext("2d").drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          const fallback = scanAdminQr(c);
+          if (!fallback?.data) throw new Error("Could not read QR from image.");
+          await verifyPassValue(fallback.data);
+        }
       } catch {
         verifyBox.innerHTML = `<span class="badge badge-bad">ERROR</span> Could not read QR from image.`;
       }

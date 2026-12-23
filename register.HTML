@@ -62,7 +62,9 @@
 
     .reg-top {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
       margin-bottom: 1.5rem;
     }
 
@@ -86,6 +88,21 @@
     .btn-back:hover {
       transform: translateY(-1px);
       filter: brightness(1.06);
+    }
+
+    .btn-admin-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 190, 45, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     .eyebrow {
@@ -582,18 +599,52 @@
       }
     }
 
-    #adminLock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(11,10,31,.94);backdrop-filter:blur(6px)}
-    #adminLock.hidden{display:none}
-    .lock-box{width:100%;max-width:380px;background:#17143a;color:#f4f1ff;border:1px solid #34306a;border-radius:18px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-    .lock-box h2{margin:0 0 6px;font-size:1.5rem}
-    .lock-box p{margin:0 0 18px;color:#b3afd9;font-size:.95rem}
-    .lock-box label{display:block;font-size:.9rem;margin-bottom:6px;color:#ffd77a}
-    .lock-box input{width:100%;padding:11px 13px;margin-bottom:14px;border-radius:10px;border:1px solid #34306a;background:#0d0b24;color:#fff;font:inherit}
-    .lock-box button{width:100%;padding:12px;border:0;border-radius:999px;background:#f4b942;color:#1b1200;font-weight:700;cursor:pointer}
-    .lock-err{color:#ff8a80;font-size:.9rem;min-height:20px;margin-bottom:10px}
-
-    #adminPanelLock{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(11,10,31,.95);backdrop-filter:blur(6px)}
-    #adminPanelLock.hidden{display:none}
+    #adminLock {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(11, 10, 31, 0.94);
+      backdrop-filter: blur(6px);
+    }
+    #adminLock.hidden { display: none; }
+    .lock-box {
+      width: 100%;
+      max-width: 380px;
+      background: #17143a;
+      color: #f4f1ff;
+      border: 1px solid #34306a;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .lock-box h2 { margin: 0 0 6px; font-size: 1.5rem; }
+    .lock-box p { margin: 0 0 18px; color: #b3afd9; font-size: 0.95rem; }
+    .lock-box label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: #ffd77a; }
+    .lock-box input {
+      width: 100%;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      border: 1px solid #34306a;
+      background: #0d0b24;
+      color: #fff;
+      font: inherit;
+    }
+    .lock-box button {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 999px;
+      background: #f4b942;
+      color: #1b1200;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lock-err { color: #ff8a80; font-size: 0.9rem; min-height: 20px; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -601,6 +652,7 @@
 
   <main class="reg-card">
     <div class="reg-top">
+      <button type="button" class="btn-admin-trigger" id="btnOpenAdmin">Admin</button>
       <button type="button" class="btn-back" id="btnBack">← Back</button>
     </div>
 
@@ -746,29 +798,18 @@
     </div>
   </div>
 
+  <!-- Firebase Auth Admin Login Modal -->
   <div id="adminLock" class="hidden" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
     <form class="lock-box" id="adminLoginForm">
       <h2 id="lockTitle">Admin Login</h2>
-      <p>આરોહણ 3.0 Panel ખોલવા Email અને Password દાખલ કરો.</p>
+      <p>આરોહણ 3.0 Admin Panel ખોલવા Email અને Password દાખલ કરો.</p>
       <label for="admEmail">Email ID</label>
       <input id="admEmail" type="email" required autocomplete="username" placeholder="admin@example.com">
       <label for="admPass">Password</label>
       <input id="admPass" type="password" required autocomplete="current-password" placeholder="Password">
       <div class="lock-err" id="lockErr"></div>
       <button type="submit">Unlock Panel</button>
-    </form>
-  </div>
-
-  <div id="adminPanelLock" class="hidden" role="dialog" aria-modal="true" aria-labelledby="panelLockTitle">
-    <form class="lock-box" id="adminPanelLoginForm">
-      <h2 id="panelLockTitle">Admin Login</h2>
-      <p>Admin Panel ખોલવા Email ID અથવા Password દાખલ કરો.</p>
-      <label for="panelAdmEmail">Email ID</label>
-      <input id="panelAdmEmail" type="email" autocomplete="username" placeholder="admin@example.com">
-      <label for="panelAdmPass">Password</label>
-      <input id="panelAdmPass" type="password" autocomplete="current-password" placeholder="Password">
-      <div class="lock-err" id="panelLockErr"></div>
-      <button type="submit">Unlock Admin Panel</button>
+      <button type="button" id="btnCancelAdminLock" style="margin-top:8px;background:transparent;color:#b3afd9;border:1px solid #34306a;">Cancel</button>
     </form>
   </div>
 
@@ -812,6 +853,14 @@
         window.history.back();
       } else {
         window.location.href = "events.html";
+      }
+    });
+
+    document.getElementById("btnOpenAdmin")?.addEventListener("click", () => {
+      if (typeof window.openAdminPanel === "function") {
+        window.openAdminPanel();
+      } else {
+        document.getElementById("adminLock")?.classList.remove("hidden");
       }
     });
 
@@ -1582,74 +1631,12 @@
         passModal.hidden = true;
       });
     })();
-
-    (function attachAdminLockWithoutTouchingOldCode(){
-      const ENABLE_LOCK = false;
-      const ADMIN_EMAIL = "your-email@example.com";
-      const ADMIN_PASS  = "YourStrongPassword123";
-      const SESSION_KEY = "aarohan3_admin_auth_ok";
-
-      const lockEl = document.getElementById("adminLock");
-      const formEl = document.getElementById("adminLoginForm");
-      const errEl  = document.getElementById("lockErr");
-      if (!lockEl || !formEl) return;
-
-      if (ENABLE_LOCK && sessionStorage.getItem(SESSION_KEY) !== "1") {
-        lockEl.classList.remove("hidden");
-      }
-
-      formEl.addEventListener("submit", function(e){
-        e.preventDefault();
-        const email = document.getElementById("admEmail").value.trim().toLowerCase();
-        const pass  = document.getElementById("admPass").value;
-
-        if (email === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
-          sessionStorage.setItem(SESSION_KEY, "1");
-          errEl.textContent = "";
-          lockEl.classList.add("hidden");
-        } else {
-          errEl.textContent = "ખોટું Email ID અથવા Password છે.";
-        }
-      });
-    })();
-
-    (function attachAdminPanelLockWithoutTouchingOldCode(){
-      const ENABLE_ADMIN_PANEL_LOCK = false;
-      const ADMIN_EMAIL = "your-email@example.com";
-      const ADMIN_PASS  = "YourStrongPassword123";
-      const SESSION_KEY = "aarohan3_admin_panel_auth_ok";
-
-      const lockEl = document.getElementById("adminPanelLock");
-      const formEl = document.getElementById("adminPanelLoginForm");
-      const errEl  = document.getElementById("panelLockErr");
-      if (!lockEl || !formEl) return;
-
-      if (ENABLE_ADMIN_PANEL_LOCK && sessionStorage.getItem(SESSION_KEY) !== "1") {
-        lockEl.classList.remove("hidden");
-      }
-
-      formEl.addEventListener("submit", function(e){
-        e.preventDefault();
-        const email = document.getElementById("panelAdmEmail").value.trim().toLowerCase();
-        const pass  = document.getElementById("panelAdmPass").value;
-
-        const emailOk = email !== "" && email === ADMIN_EMAIL.toLowerCase();
-        const passOk  = pass !== "" && pass === ADMIN_PASS;
-
-        if (emailOk || passOk) {
-          sessionStorage.setItem(SESSION_KEY, "1");
-          errEl.textContent = "";
-          lockEl.classList.add("hidden");
-        } else {
-          errEl.textContent = "સાચું Email ID અથવા Password દાખલ કરો.";
-        }
-      });
-    })();
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB03yEesfSYyY2l08ED-xix9m4j6frMUwQ",
@@ -1663,7 +1650,45 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const auth = getAuth(app);
     const COL_NAME = "registrations";
+
+    let currentAdminUser = null;
+    onAuthStateChanged(auth, (user) => {
+      currentAdminUser = user;
+    });
+
+    const lockEl = document.getElementById("adminLock");
+    const loginForm = document.getElementById("adminLoginForm");
+    const lockErr = document.getElementById("lockErr");
+    const cancelBtn = document.getElementById("btnCancelAdminLock");
+
+    window.openAdminPanel = function () {
+      if (currentAdminUser) {
+        window.location.href = "admin.html";
+        return;
+      }
+      lockErr.textContent = "";
+      lockEl.classList.remove("hidden");
+    };
+
+    cancelBtn?.addEventListener("click", () => {
+      lockEl.classList.add("hidden");
+    });
+
+    loginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      lockErr.textContent = "";
+      const email = document.getElementById("admEmail").value.trim();
+      const pass = document.getElementById("admPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        lockEl.classList.add("hidden");
+        window.location.href = "admin.html";
+      } catch {
+        lockErr.textContent = "ખોટું Email ID અથવા Password છે.";
+      }
+    });
 
     window.saveRegistrationEverywhere = async function (regData) {
       const regId = String(regData.regId || "").trim().toUpperCase();

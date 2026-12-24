@@ -203,7 +203,6 @@
       </div>
       <div class="actions">
         <button class="btn" id="btnBack" type="button">← Back</button>
-        <a class="btn" href="register.HTML">+ New Registration</a>
         <button class="btn" id="btnExportCsv" type="button">Export CSV</button>
         <button class="btn" id="btnClearAll" type="button">Clear All</button>
       </div>
@@ -296,6 +295,19 @@
 
     const REG_KEY = "arohan3_registrations";
     const COL_NAME = "registrations";
+    const ALL_GAMES = [
+      "GYAN TO GAIN",
+      "NITI NIRMAN",
+      "ARTH X",
+      "TECH MANIA",
+      "HERITAGE CRAFT",
+      "GYAN YATRA",
+      "BUDDHI BAL BLITZ",
+      "NON FIRE COOKING",
+      "REEL MAKING",
+      "THE GREAT CHATUR HUNT",
+      "SUR SANGAM"
+    ];
 
     let regsCache = loadLocalRegs();
     let activeVerifyId = null;
@@ -440,7 +452,7 @@
 
     function renderGameFilter(list) {
       const current = filterGame.value;
-      const games = [...new Set(list.map((r) => r.game).filter(Boolean))];
+      const games = [...new Set([...ALL_GAMES, ...list.map((r) => r.game).filter(Boolean)])];
       filterGame.innerHTML = `<option value="">All Games</option>` + games.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
       filterGame.value = current;
     }

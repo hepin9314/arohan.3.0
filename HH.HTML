@@ -14,14 +14,14 @@
 
     body {
       background:
-        radial-gradient(circle at 18% 15%, rgba(245, 184, 46, 0.20), transparent 38%),
-        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.18), transparent 42%),
-        radial-gradient(circle at 52% 85%, rgba(244, 114, 182, 0.16), transparent 46%),
-        linear-gradient(135deg, #060410 0%, #14092e 45%, #09061a 100%);
+        radial-gradient(circle at 15% 14%, rgba(224, 122, 95, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(242, 204, 143, 0.16), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(129, 178, 154, 0.14), transparent 48%),
+        linear-gradient(145deg, #120d0c 0%, #1f1512 50%, #0e0b0a 100%);
       background-size: 160% 160%;
       background-attachment: fixed;
       animation: bgShift 18s ease-in-out infinite alternate;
-      color: #ffffff;
+      color: #f4f1de;
       min-height: 100vh;
       padding: 24px 18px 70px;
       overflow-x: hidden;
@@ -46,66 +46,75 @@
       position: absolute;
       inset: -40px;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(circle at 50% 35%, #000 25%, transparent 80%);
-      animation: gridDrift 26s linear infinite;
+        linear-gradient(rgba(242, 204, 143, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 204, 143, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 25%, transparent 82%);
+      animation: gridDrift 28s linear infinite;
     }
 
     @keyframes gridDrift {
       0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(56px, 56px, 0); }
+      100% { transform: translate3d(64px, 64px, 0); }
     }
 
     .vfx-orb {
       position: absolute;
       border-radius: 999px;
-      filter: blur(85px);
-      opacity: 0.36;
+      filter: blur(100px);
+      opacity: 0.30;
       will-change: transform;
     }
 
     .vfx-orb.orb-1 {
-      width: 360px;
-      height: 360px;
-      background: #f5b82e;
-      top: -90px;
+      width: 390px;
+      height: 390px;
+      background: #e07a5f;
+      top: -100px;
       left: -90px;
-      animation: orbMove1 16s ease-in-out infinite alternate;
+      animation: orbMove1 17s ease-in-out infinite alternate;
     }
 
     .vfx-orb.orb-2 {
       width: 420px;
       height: 420px;
-      background: #38bdf8;
+      background: #f2cc8f;
       top: 28%;
-      right: -130px;
-      animation: orbMove2 20s ease-in-out infinite alternate;
+      right: -140px;
+      animation: orbMove2 21s ease-in-out infinite alternate;
     }
 
     .vfx-orb.orb-3 {
-      width: 340px;
-      height: 340px;
-      background: #a78bfa;
-      bottom: -110px;
-      left: 22%;
-      animation: orbMove3 18s ease-in-out infinite alternate;
+      width: 360px;
+      height: 360px;
+      background: #81b29a;
+      bottom: -120px;
+      left: 24%;
+      animation: orbMove3 19s ease-in-out infinite alternate;
     }
 
     @keyframes orbMove1 {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(140px, 95px, 0) scale(1.18); }
+      100% { transform: translate3d(130px, 90px, 0) scale(1.16); }
     }
 
     @keyframes orbMove2 {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-160px, -110px, 0) scale(1.22); }
+      100% { transform: translate3d(-150px, -100px, 0) scale(1.2); }
     }
 
     @keyframes orbMove3 {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(110px, -120px, 0) scale(1.14); }
+      100% { transform: translate3d(100px, -110px, 0) scale(1.12); }
+    }
+
+    #liveBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .topbar,
@@ -127,8 +136,9 @@
     .brand {
       font-size: 22px;
       font-weight: 800;
-      color: #ffffff;
+      color: #f4f1de;
       text-decoration: none;
+      letter-spacing: 0.02em;
     }
 
     .back-pill {
@@ -137,11 +147,12 @@
       gap: 8px;
       padding: 10px 20px;
       border-radius: 999px;
-      background: #f5b82e;
-      color: #120b24;
-      font-weight: 700;
+      background: #e07a5f;
+      color: #16100e;
+      font-weight: 800;
       font-size: 14px;
       text-decoration: none;
+      box-shadow: 0 8px 22px rgba(224, 122, 95, 0.25);
     }
 
     .wrap {
@@ -151,12 +162,12 @@
 
     h1 {
       font-size: 32px;
-      color: #ffffff;
+      color: #f4f1de;
       margin-bottom: 6px;
     }
 
     .subtitle {
-      color: #b7b0cf;
+      color: #d6cbbd;
       font-size: 14px;
       margin-bottom: 26px;
     }
@@ -168,18 +179,18 @@
       gap: 12px;
       margin: 28px 0 16px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(242, 204, 143, 0.22);
     }
 
     .section-head h2 {
       font-size: 19px;
-      color: #f5b82e;
+      color: #f2cc8f;
       font-weight: 700;
     }
 
     .count-badge {
-      background: #f5b82e;
-      color: #120b24;
+      background: #e07a5f;
+      color: #16100e;
       font-size: 12px;
       font-weight: 800;
       padding: 5px 12px;
@@ -211,9 +222,9 @@
       justify-content: space-between;
       padding: 20px 22px 22px;
       border-radius: 20px;
-      background: rgba(12, 18, 34, 0.92);
+      background: rgba(25, 19, 17, 0.92);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(242, 204, 143, 0.14);
       overflow: hidden;
       --mx: 50%;
       --my: 50%;
@@ -226,7 +237,7 @@
       inset: 0;
       background: radial-gradient(
         300px circle at var(--mx) var(--my),
-        var(--accent-soft, rgba(245, 184, 46, 0.24)),
+        var(--accent-soft, rgba(224, 122, 95, 0.24)),
         transparent 68%
       );
       opacity: 0;
@@ -241,7 +252,7 @@
       right: 0;
       bottom: 0;
       height: 5px;
-      background: var(--accent, #f5b82e);
+      background: var(--accent, #e07a5f);
       transition: height 0.22s ease;
     }
 
@@ -251,8 +262,8 @@
 
     .event-card:hover {
       transform: translateY(-5px);
-      border-color: var(--accent, rgba(255, 255, 255, 0.35));
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
+      border-color: var(--accent, rgba(242, 204, 143, 0.45));
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.52);
     }
 
     .event-card:hover::after {
@@ -268,12 +279,12 @@
       z-index: 1;
     }
 
-    /* Full-width clean logo banner like the reference image */
     .event-banner {
       width: 100%;
       height: 210px;
       border-radius: 14px;
-      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.04), rgba(6, 10, 22, 0.85));
+      background: radial-gradient(circle at 50% 45%, rgba(242, 204, 143, 0.05), rgba(13, 10, 9, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.05);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -283,13 +294,36 @@
     }
 
     .event-logo {
-      width: 100%;
-      height: 100%;
+      width: 145%;
+      height: 145%;
       object-fit: contain;
       object-position: center;
       display: block;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
       transition: transform 0.25s ease;
+    }
+
+    /* Storage War અને Minute to Win It ના લોગો નાના */
+    .event-card[data-game="Storage War"] .event-logo,
+    .event-card[data-game="Code Mania"] .event-logo,
+    .event-card[data-game="Minute to Win It"] .event-logo {
+      width: auto;
+      height: auto;
+      max-width: 120%;
+      max-height: 120%;
+    }
+    .event-card[data-game="Book Review"] .event-logo {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .event-card[data-game="Hand Crafting"] .event-logo 
+    {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
     }
 
     .event-card:hover .event-logo {
@@ -297,7 +331,7 @@
     }
 
     .event-logo-fallback {
-      color: var(--accent, #f5b82e);
+      color: var(--accent, #f2cc8f);
       font-weight: 800;
       font-size: 26px;
       letter-spacing: 0.06em;
@@ -309,12 +343,12 @@
       justify-content: space-between;
       gap: 10px;
       font-size: 13px;
-      color: #8ea0b8;
+      color: #b7aca0;
       margin-bottom: 8px;
     }
 
     .event-fee {
-      color: #f5b82e;
+      color: #f2cc8f;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -322,14 +356,14 @@
     .event-title {
       font-size: 26px;
       font-weight: 800;
-      color: #ffffff;
+      color: #f4f1de;
       margin-bottom: 6px;
       letter-spacing: 0.02em;
     }
 
     .event-cat {
       font-size: 14px;
-      color: #b7b0cf;
+      color: #d6cbbd;
       margin-bottom: 20px;
     }
 
@@ -341,9 +375,9 @@
       width: 100%;
       padding: 12px 16px;
       border-radius: 999px;
-      border: 1.5px solid var(--accent, #f5b82e);
+      border: 1.5px solid var(--accent, #e07a5f);
       background: transparent;
-      color: #ffffff;
+      color: #f4f1de;
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
@@ -353,8 +387,8 @@
     }
 
     .event-btn:hover {
-      background: var(--accent, #f5b82e);
-      color: #120b24;
+      background: var(--accent, #e07a5f);
+      color: #16100e;
       font-weight: 800;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
@@ -382,6 +416,14 @@
         transform: translate(-50%, -50%) scale(4.2);
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      .vfx-grid,
+      .vfx-orb {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -391,6 +433,7 @@
     <div class="vfx-orb orb-2"></div>
     <div class="vfx-orb orb-3"></div>
   </div>
+  <canvas id="liveBgCanvas" aria-hidden="true"></canvas>
 
   <header class="topbar">
     <a href="index.html" class="brand">आरोहण 3.0</a>
@@ -425,17 +468,17 @@
     };
 
     const EVENTS = [
-      { num: "01", name: "Storage War", cat: "Business", color: "#f5b82e" },
-      { num: "02", name: "Business Battle", cat: "Business", color: "#f5b82e" },
-      { num: "03", name: "Stock Market", cat: "Business", color: "#f5b82e" },
-      { num: "04", name: "Code Mania", cat: "Technology", color: "#38bdf8" },
-      { num: "05", name: "Hand Crafting", cat: "Creative", color: "#fb7146" },
-      { num: "06", name: "Book Review", cat: "Mind", color: "#a78bfa" },
-      { num: "07", name: "Minute to Win It", cat: "Fun & stage", color: "#f472b6" },
-      { num: "08", name: "Non Fire Cooking", cat: "Creative", color: "#fb7146" },
-      { num: "09", name: "Reel Making", cat: "Creative", color: "#fb7146" },
-      { num: "10", name: "Treasure Hunt", cat: "Mind", color: "#a78bfa" },
-      { num: "11", name: "Musical Masti", cat: "Fun & stage", color: "#f472b6" }
+      { num: "01", name: "Storage War", cat: "Business", color: "#f2cc8f" },
+      { num: "02", name: "Business Battle", cat: "Business", color: "#f2cc8f" },
+      { num: "03", name: "Stock Market", cat: "Business", color: "#f2cc8f" },
+      { num: "04", name: "Code Mania", cat: "Technology", color: "#81b29a" },
+      { num: "05", name: "Hand Crafting", cat: "Creative", color: "#e07a5f" },
+      { num: "06", name: "Book Review", cat: "Mind", color: "#d4a373" },
+      { num: "07", name: "Minute to Win It", cat: "Fun & stage", color: "#e9c46a" },
+      { num: "08", name: "Non Fire Cooking", cat: "Creative", color: "#e07a5f" },
+      { num: "09", name: "Reel Making", cat: "Creative", color: "#e07a5f" },
+      { num: "10", name: "Treasure Hunt", cat: "Mind", color: "#d4a373" },
+      { num: "11", name: "Musical Masti", cat: "Fun & stage", color: "#e9c46a" }
     ];
 
     const eventsGrid = document.getElementById("eventsGrid");
@@ -447,8 +490,9 @@
     EVENTS.forEach((ev) => {
       const card = document.createElement("div");
       card.className = "event-card";
+      card.dataset.game = ev.name;
       card.style.setProperty("--accent", ev.color);
-      card.style.setProperty("--accent-soft", `${ev.color}36`);
+      card.style.setProperty("--accent-soft", `${ev.color}33`);
 
       const url = `register.HTML?game=${encodeURIComponent(ev.name)}`;
       const logoSrc = getLogoForEvent(ev.name);
@@ -502,7 +546,7 @@
         const originalText = btn.textContent;
         btn.textContent = "Adding ✓";
         btn.style.background = ev.color;
-        btn.style.color = "#120b24";
+        btn.style.color = "#16100e";
         btn.style.fontWeight = "800";
 
         setTimeout(() => {
@@ -513,6 +557,100 @@
 
       eventsGrid.appendChild(card);
     });
+
+    (function initLiveBackground() {
+      const canvas = document.getElementById("liveBgCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const palette = [
+        [242, 204, 143],
+        [224, 122, 95],
+        [129, 178, 154]
+      ];
+
+      let width = 0;
+      let height = 0;
+      let tick = 0;
+      const pointer = { x: -9999, y: -9999 };
+      const dots = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createDots() {
+        dots.length = 0;
+        const count = Math.min(52, Math.max(20, Math.floor((width * height) / 30000)));
+        for (let i = 0; i < count; i++) {
+          const [r, g, b] = palette[i % palette.length];
+          dots.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: -0.14 - Math.random() * 0.3,
+            size: 1 + Math.random() * 1.9,
+            alpha: 0.2 + Math.random() * 0.45,
+            color: `${r}, ${g}, ${b}`,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        if (pointer.x > 0 && pointer.y > 0) {
+          const glow = ctx.createRadialGradient(pointer.x, pointer.y, 10, pointer.x, pointer.y, 200);
+          glow.addColorStop(0, "rgba(242, 204, 143, 0.12)");
+          glow.addColorStop(1, "rgba(242, 204, 143, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        for (const d of dots) {
+          if (!reduceMotion) {
+            d.x += d.vx + Math.sin(tick * 0.01 + d.phase) * 0.08;
+            d.y += d.vy;
+            if (d.y < -14) {
+              d.y = height + 14;
+              d.x = Math.random() * width;
+            }
+            if (d.x < -14) d.x = width + 14;
+            if (d.x > width + 14) d.x = -14;
+          }
+
+          const pulse = 0.75 + 0.25 * Math.sin(tick * 0.025 + d.phase);
+          ctx.fillStyle = `rgba(${d.color}, ${d.alpha * pulse})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        tick++;
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        resize();
+        createDots();
+      });
+
+      resize();
+      createDots();
+      draw();
+    })();
   </script>
 </body>
 </html>

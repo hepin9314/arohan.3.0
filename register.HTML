@@ -7,16 +7,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --bg-page: #0b0914;
-      --bg-card: rgba(20, 17, 34, 0.9);
-      --bg-field: rgba(255, 255, 255, 0.05);
-      --bg-field-focus: rgba(255, 255, 255, 0.08);
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --border-hover: rgba(255, 255, 255, 0.24);
-      --gold: #f0be2d;
-      --gold-dark: #b98a12;
-      --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.65);
+      --bg-page: #120d0c;
+      --bg-card: rgba(25, 19, 17, 0.92);
+      --bg-field: rgba(244, 241, 222, 0.05);
+      --bg-field-focus: rgba(244, 241, 222, 0.09);
+      --border-subtle: rgba(242, 204, 143, 0.16);
+      --border-hover: rgba(242, 204, 143, 0.34);
+      --gold: #f2cc8f;
+      --gold-dark: #e07a5f;
+      --text-main: #f4f1de;
+      --text-muted: rgba(214, 203, 189, 0.78);
     }
 
     * {
@@ -29,8 +29,9 @@
       padding: 2rem 1rem;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 10%, rgba(240, 190, 45, 0.14), transparent 55%),
-        var(--bg-page);
+        radial-gradient(circle at 18% 12%, rgba(224, 122, 95, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 20%, rgba(242, 204, 143, 0.14), transparent 46%),
+        linear-gradient(145deg, #120d0c 0%, #1f1512 50%, #0e0b0a 100%);
       color: var(--text-main);
       display: flex;
       justify-content: center;
@@ -56,7 +57,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
       padding: 2rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
       backdrop-filter: blur(12px);
     }
 
@@ -72,13 +73,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.55rem 1.1rem;
+      padding: 0.55rem 1.15rem;
       border: none;
       border-radius: 999px;
-      background: var(--gold);
-      color: #14111a;
+      background: var(--gold-dark);
+      color: #16100e;
       font-family: inherit;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.88rem;
       text-decoration: none;
       cursor: pointer;
@@ -96,8 +97,8 @@
       gap: 0.35rem;
       padding: 0.52rem 1rem;
       border-radius: 999px;
-      border: 1px solid rgba(240, 190, 45, 0.45);
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(242, 204, 143, 0.45);
+      background: rgba(244, 241, 222, 0.05);
       color: var(--gold);
       font-family: inherit;
       font-weight: 700;
@@ -110,7 +111,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-dark);
       margin: 0 0 0.35rem;
     }
 
@@ -128,8 +129,8 @@
       margin: 0 0 1rem;
       padding: 0.85rem 1.05rem;
       border-radius: 12px;
-      background: rgba(240, 190, 45, 0.1);
-      border: 1px solid rgba(240, 190, 45, 0.35);
+      background: rgba(224, 122, 95, 0.14);
+      border: 1px solid rgba(242, 204, 143, 0.32);
       font-size: 0.92rem;
       flex-wrap: wrap;
     }
@@ -142,9 +143,9 @@
       margin: 0 0 1.75rem;
       padding: 1rem 1.15rem;
       border-radius: 14px;
-      background: rgba(240, 190, 45, 0.06);
-      border: 1px solid rgba(240, 190, 45, 0.28);
-      border-left: 4px solid var(--gold);
+      background: rgba(242, 204, 143, 0.06);
+      border: 1px solid rgba(242, 204, 143, 0.24);
+      border-left: 4px solid var(--gold-dark);
     }
 
     .rules-header {
@@ -175,7 +176,7 @@
       padding-left: 1.25rem;
       font-size: 0.9rem;
       line-height: 1.55;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(244, 241, 222, 0.92);
     }
 
     .rules-list li + li {
@@ -185,9 +186,9 @@
     .themes-box {
       margin-top: 0.85rem;
       padding-top: 0.75rem;
-      border-top: 1px dashed rgba(240, 190, 45, 0.28);
+      border-top: 1px dashed rgba(242, 204, 143, 0.28);
       font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(244, 241, 222, 0.9);
     }
 
     .themes-box ul {
@@ -223,8 +224,8 @@
     .btn-mini {
       padding: 0.4rem 0.75rem;
       border-radius: 8px;
-      border: 1px solid rgba(240, 190, 45, 0.4);
-      background: rgba(240, 190, 45, 0.14);
+      border: 1px solid rgba(242, 204, 143, 0.4);
+      background: rgba(224, 122, 95, 0.16);
       color: var(--gold);
       font-weight: 700;
       font-size: 0.82rem;
@@ -241,7 +242,7 @@
       border-radius: 14px;
       padding: 1rem;
       margin-bottom: 1rem;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(13, 10, 9, 0.55);
     }
 
     .participant-title {
@@ -251,12 +252,7 @@
       color: var(--gold);
     }
 
-    .name-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-
+    .name-grid,
     .two-col {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -272,11 +268,11 @@
       margin-bottom: 0.35rem;
       font-size: 0.84rem;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(244, 241, 222, 0.84);
     }
 
     .req {
-      color: var(--gold);
+      color: var(--gold-dark);
       margin-left: 2px;
     }
 
@@ -293,7 +289,7 @@
     }
 
     select option {
-      background: #171426;
+      background: #1f1512;
       color: var(--text-main);
     }
 
@@ -307,15 +303,15 @@
       outline: none;
       background: var(--bg-field-focus);
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(240, 190, 45, 0.18);
+      box-shadow: 0 0 0 3px rgba(242, 204, 143, 0.16);
     }
 
     .summary-box {
       margin: 1rem 0 1.25rem;
       padding: 1rem 1.15rem;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(240, 190, 45, 0.3);
+      background: rgba(13, 10, 9, 0.55);
+      border: 1px solid rgba(242, 204, 143, 0.28);
     }
 
     .summary-row {
@@ -329,7 +325,7 @@
     .summary-row.total {
       margin-top: 0.65rem;
       padding-top: 0.65rem;
-      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      border-top: 1px dashed rgba(242, 204, 143, 0.22);
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--gold);
@@ -350,15 +346,15 @@
       margin-top: 1.25rem;
       padding: 1.15rem;
       border-radius: 14px;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: rgba(129, 178, 154, 0.14);
+      border: 1px solid rgba(129, 178, 154, 0.48);
       font-size: 0.9rem;
       line-height: 1.6;
     }
 
     .receipt-box h3 {
       margin: 0 0 0.5rem;
-      color: #86efac;
+      color: #b7e4c7;
       font-size: 1rem;
     }
 
@@ -368,18 +364,18 @@
       padding: 0.95rem 1.4rem;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #14111a;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+      color: #16100e;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(240, 190, 45, 0.24);
+      box-shadow: 0 10px 24px rgba(224, 122, 95, 0.24);
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
 
     .btn-submit:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(240, 190, 45, 0.34);
+      box-shadow: 0 14px 30px rgba(224, 122, 95, 0.34);
       filter: brightness(1.05);
     }
 
@@ -387,7 +383,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(5, 4, 12, 0.78);
+      background: rgba(10, 7, 6, 0.8);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
@@ -404,11 +400,11 @@
       max-width: 560px;
       max-height: 88vh;
       overflow-y: auto;
-      background: #141122;
-      border: 1px solid rgba(240, 190, 45, 0.45);
+      background: #1c1412;
+      border: 1px solid rgba(242, 204, 143, 0.4);
       border-radius: 18px;
       padding: 1.5rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     }
 
     .verify-modal h3 {
@@ -444,23 +440,23 @@
       gap: 0.25rem;
       padding: 0.95rem 1rem;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.04);
-      color: #fff;
+      border: 1px solid rgba(242, 204, 143, 0.18);
+      background: rgba(244, 241, 222, 0.04);
+      color: var(--text-main);
       text-align: left;
       cursor: pointer;
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
     }
 
     .pay-option:hover {
-      border-color: rgba(240, 190, 45, 0.6);
+      border-color: rgba(242, 204, 143, 0.55);
       transform: translateY(-1px);
     }
 
     .pay-option.active {
-      border-color: var(--gold);
-      background: rgba(240, 190, 45, 0.14);
-      box-shadow: 0 0 0 2px rgba(240, 190, 45, 0.2);
+      border-color: var(--gold-dark);
+      background: rgba(224, 122, 95, 0.18);
+      box-shadow: 0 0 0 2px rgba(224, 122, 95, 0.22);
     }
 
     .pay-option strong {
@@ -477,19 +473,19 @@
       margin: 0 0 1rem;
       padding: 0.8rem 0.95rem;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px dashed rgba(240, 190, 45, 0.35);
+      background: rgba(244, 241, 222, 0.04);
+      border: 1px dashed rgba(242, 204, 143, 0.34);
       font-size: 0.85rem;
       line-height: 1.5;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(244, 241, 222, 0.9);
     }
 
     .qr-panel {
       margin: 0 0 1rem;
       padding: 1rem;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(240, 190, 45, 0.35);
+      background: rgba(244, 241, 222, 0.04);
+      border: 1px solid rgba(242, 204, 143, 0.32);
       text-align: center;
     }
 
@@ -518,8 +514,8 @@
       margin-bottom: 0.75rem;
       padding: 0.45rem 0.95rem;
       border-radius: 999px;
-      background: rgba(240, 190, 45, 0.16);
-      border: 1px solid rgba(240, 190, 45, 0.45);
+      background: rgba(224, 122, 95, 0.18);
+      border: 1px solid rgba(242, 204, 143, 0.45);
       color: var(--gold);
       font-size: 0.82rem;
       font-weight: 700;
@@ -538,14 +534,14 @@
       margin-top: 0.65rem;
       font-size: 0.84rem;
       line-height: 1.4;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(244, 241, 222, 0.92);
       cursor: pointer;
     }
 
     .check-row input[type="checkbox"] {
       width: auto;
       margin-top: 2px;
-      accent-color: var(--gold);
+      accent-color: var(--gold-dark);
     }
 
     .verify-actions {
@@ -557,9 +553,9 @@
     .btn-edit {
       padding: 0.85rem 1rem;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
+      border: 1px solid rgba(242, 204, 143, 0.28);
+      background: rgba(244, 241, 222, 0.06);
+      color: var(--text-main);
       font-weight: 700;
       cursor: pointer;
     }
@@ -568,8 +564,8 @@
       padding: 0.85rem 1rem;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #14111a;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+      color: #16100e;
       font-weight: 800;
       cursor: pointer;
     }
@@ -607,30 +603,30 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(11, 10, 31, 0.94);
+      background: rgba(14, 11, 10, 0.94);
       backdrop-filter: blur(6px);
     }
     #adminLock.hidden { display: none; }
     .lock-box {
       width: 100%;
       max-width: 380px;
-      background: #17143a;
-      color: #f4f1ff;
-      border: 1px solid #34306a;
+      background: #1f1512;
+      color: var(--text-main);
+      border: 1px solid rgba(242, 204, 143, 0.35);
       border-radius: 18px;
       padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
-    .lock-box h2 { margin: 0 0 6px; font-size: 1.5rem; }
-    .lock-box p { margin: 0 0 18px; color: #b3afd9; font-size: 0.95rem; }
-    .lock-box label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: #ffd77a; }
+    .lock-box h2 { margin: 0 0 6px; font-size: 1.5rem; color: var(--gold); }
+    .lock-box p { margin: 0 0 18px; color: var(--text-muted); font-size: 0.95rem; }
+    .lock-box label { display: block; font-size: 0.9rem; margin-bottom: 6px; color: var(--gold); }
     .lock-box input {
       width: 100%;
       padding: 11px 13px;
       margin-bottom: 14px;
       border-radius: 10px;
-      border: 1px solid #34306a;
-      background: #0d0b24;
+      border: 1px solid rgba(242, 204, 143, 0.3);
+      background: #120d0c;
       color: #fff;
       font: inherit;
     }
@@ -639,9 +635,9 @@
       padding: 12px;
       border: 0;
       border-radius: 999px;
-      background: #f4b942;
-      color: #1b1200;
-      font-weight: 700;
+      background: var(--gold-dark);
+      color: #16100e;
+      font-weight: 800;
       cursor: pointer;
     }
     .lock-err { color: #ff8a80; font-size: 0.9rem; min-height: 20px; margin-bottom: 10px; }
@@ -798,7 +794,6 @@
     </div>
   </div>
 
-  <!-- Firebase Auth Admin Login Modal -->
   <div id="adminLock" class="hidden" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
     <form class="lock-box" id="adminLoginForm">
       <h2 id="lockTitle">Admin Login</h2>
@@ -809,7 +804,7 @@
       <input id="admPass" type="password" required autocomplete="current-password" placeholder="Password">
       <div class="lock-err" id="lockErr"></div>
       <button type="submit">Unlock Panel</button>
-      <button type="button" id="btnCancelAdminLock" style="margin-top:8px;background:transparent;color:#b3afd9;border:1px solid #34306a;">Cancel</button>
+      <button type="button" id="btnCancelAdminLock" style="margin-top:8px;background:transparent;color:#d6cbbd;border:1px solid rgba(242,204,143,0.3);">Cancel</button>
     </form>
   </div>
 
@@ -1342,7 +1337,7 @@
             <li>
               <strong>P${idx + 1}:</strong> ${escapeAttr(p.name)} ${escapeAttr(p.surname)}
               (${escapeAttr(p.course)})<br />
-              <span style="color:rgba(255,255,255,0.72);">${escapeAttr(p.email)} · ${escapeAttr(p.phone)}</span>
+              <span style="color:rgba(214,203,189,0.78);">${escapeAttr(p.email)} · ${escapeAttr(p.phone)}</span>
             </li>
           `
         )
@@ -1446,6 +1441,14 @@
     let height = 0;
     let t = 0;
 
+    const dustDots = Array.from({ length: 40 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1 + Math.random() * 2,
+      speed: 0.00018 + Math.random() * 0.00032,
+      alpha: 0.16 + Math.random() * 0.42
+    }));
+
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
@@ -1472,7 +1475,7 @@
 
       const grad = ctx.createLinearGradient(0, baseY - amp * 1.5, 0, height);
       grad.addColorStop(0, `rgba(${colorRgb}, ${alpha})`);
-      grad.addColorStop(0.55, `rgba(${colorRgb}, ${alpha * 0.25})`);
+      grad.addColorStop(0.55, `rgba(${colorRgb}, ${alpha * 0.24})`);
       grad.addColorStop(1, `rgba(${colorRgb}, 0)`);
 
       ctx.fillStyle = grad;
@@ -1489,7 +1492,7 @@
 
       ctx.save();
       ctx.rotate(t * 0.12);
-      ctx.strokeStyle = "rgba(240, 190, 45, 0.14)";
+      ctx.strokeStyle = "rgba(242, 204, 143, 0.15)";
       ctx.lineWidth = 1.2;
       ctx.setLineDash([10, 18]);
       ctx.beginPath();
@@ -1499,7 +1502,7 @@
 
       ctx.save();
       ctx.rotate(-t * 0.08);
-      ctx.strokeStyle = "rgba(255, 224, 120, 0.09)";
+      ctx.strokeStyle = "rgba(224, 122, 95, 0.12)";
       ctx.lineWidth = 1;
       const sides = 6;
       ctx.beginPath();
@@ -1517,12 +1520,29 @@
       ctx.restore();
     }
 
+    function drawDust() {
+      for (const d of dustDots) {
+        if (!prefersReducedMotion) {
+          d.y -= d.speed;
+          if (d.y < -0.05) {
+            d.y = 1.05;
+            d.x = Math.random();
+          }
+        }
+        ctx.beginPath();
+        ctx.arc(d.x * width, d.y * height, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(242, 204, 143, ${d.alpha})`;
+        ctx.fill();
+      }
+    }
+
     function render() {
       ctx.clearRect(0, 0, width, height);
 
-      drawAuroraWave(height * 0.66, 56, 0.0045, 0.9, 0.16, "240, 190, 45");
-      drawAuroraWave(height * 0.76, 42, 0.006, -0.7, 0.12, "185, 138, 18");
+      drawAuroraWave(height * 0.66, 56, 0.0045, 0.9, 0.18, "224, 122, 95");
+      drawAuroraWave(height * 0.76, 42, 0.006, -0.7, 0.14, "242, 204, 143");
       drawRings();
+      drawDust();
 
       if (!prefersReducedMotion) {
         t += 0.012;
@@ -1577,14 +1597,14 @@
           if (badgeEl) {
             if (isOnline) {
               badgeEl.textContent = "ONLINE PAID · VERIFY UTR";
-              badgeEl.style.background = "rgba(34, 197, 94, 0.18)";
-              badgeEl.style.border = "1px solid rgba(34, 197, 94, 0.65)";
-              badgeEl.style.color = "#86efac";
+              badgeEl.style.background = "rgba(129, 178, 154, 0.22)";
+              badgeEl.style.border = "1px solid rgba(129, 178, 154, 0.65)";
+              badgeEl.style.color = "#b7e4c7";
             } else {
               badgeEl.textContent = `CASH DUE AT DESK · ₹${totalFee}`;
-              badgeEl.style.background = "rgba(245, 158, 11, 0.2)";
-              badgeEl.style.border = "1px solid rgba(245, 158, 11, 0.7)";
-              badgeEl.style.color = "#fde68a";
+              badgeEl.style.background = "rgba(242, 204, 143, 0.2)";
+              badgeEl.style.border = "1px solid rgba(242, 204, 143, 0.7)";
+              badgeEl.style.color = "#f2cc8f";
             }
           }
 
@@ -1616,15 +1636,86 @@
         }, 80);
       });
 
-      btnDownload?.addEventListener("click", () => {
-        const img = passQrBox.querySelector("img");
+      btnDownload?.addEventListener("click", async () => {
         const canvas = passQrBox.querySelector("canvas");
-        const src = img ? img.src : canvas?.toDataURL("image/png");
-        if (!src) return;
-        const a = document.createElement("a");
-        a.download = "Arohan_Entry_Pass_QR.png";
-        a.href = src;
-        a.click();
+        const img = passQrBox.querySelector("img");
+        const sourceEl = canvas || img;
+        if (!sourceEl) {
+          alert("QR pass ready nathi, thodi vaar pachi try karo.");
+          return;
+        }
+
+        const padding = 24;
+        const radius = 20;
+
+        const saveFromDrawable = (drawable) => {
+          const w = drawable.naturalWidth || drawable.width || 190;
+          const h = drawable.naturalHeight || drawable.height || 190;
+
+          const outCanvas = document.createElement("canvas");
+          outCanvas.width = w + padding * 2;
+          outCanvas.height = h + padding * 2;
+          const outCtx = outCanvas.getContext("2d");
+
+          outCtx.fillStyle = "#FFFFFF";
+          outCtx.beginPath();
+          if (typeof outCtx.roundRect === "function") {
+            outCtx.roundRect(0, 0, outCanvas.width, outCanvas.height, radius);
+          } else {
+            outCtx.rect(0, 0, outCanvas.width, outCanvas.height);
+          }
+          outCtx.fill();
+          outCtx.drawImage(drawable, padding, padding, w, h);
+
+          if (outCanvas.toBlob) {
+            outCanvas.toBlob(async (blob) => {
+              if (!blob) return;
+
+              const fileName = "Arohan_Entry_Pass_QR.png";
+
+              if (
+                navigator.canShare &&
+                navigator.canShare({
+                  files: [new File([blob], fileName, { type: "image/png" })]
+                })
+              ) {
+                try {
+                  const file = new File([blob], fileName, { type: "image/png" });
+                  await navigator.share({
+                    files: [file],
+                    title: "Arohan 3.0 Entry Pass"
+                  });
+                  return;
+                } catch (err) {
+                  // Cancel kare to standard download fallback
+                }
+              }
+
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = fileName;
+              a.style.display = "none";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+            }, "image/png");
+          } else {
+            const a = document.createElement("a");
+            a.href = outCanvas.toDataURL("image/png");
+            a.download = "Arohan_Entry_Pass_QR.png";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }
+        };
+
+        if (sourceEl.tagName === "IMG" && !sourceEl.complete) {
+          sourceEl.addEventListener("load", () => saveFromDrawable(sourceEl), { once: true });
+          return;
+        }
+        saveFromDrawable(sourceEl);
       });
 
       btnClose?.addEventListener("click", () => {

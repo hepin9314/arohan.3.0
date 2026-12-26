@@ -1506,6 +1506,25 @@
       existingRegs.unshift(record);
       localStorage.setItem("arohan3_registrations", JSON.stringify(existingRegs));
 
+      if (selectedPaymentMethod === "Online" && paymentScreenshot?.files?.[0]) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          fetch("/save-screenshot", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              regId,
+              utr: utrValue,
+              imageBase64: reader.result
+            })
+          })
+            .then((r) => r.json())
+            .then((d) => console.log("Folder saved:", d))
+            .catch((e) => console.error("Folder save error:", e));
+        };
+        reader.readAsDataURL(paymentScreenshot.files[0]);
+      }
+
       if (typeof window.saveRegistrationEverywhere === "function") {
         window.saveRegistrationEverywhere(record).catch((err) => console.error("Firestore save error:", err));
       }

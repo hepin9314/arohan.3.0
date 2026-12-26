@@ -71,7 +71,6 @@ nav .btn{padding:8px 18px}
   .hero>*:nth-child(6){animation-delay:.6s}
   @keyframes up{from{opacity:0;transform:translateY(28px)}}
 
-  /* સતત ચાલતું Logo Animation (Entry + Float + Glow) */
   .hero>.logo{
     animation:
       logoIn .85s cubic-bezier(.2,.8,.2,1) both,
@@ -104,6 +103,49 @@ nav .btn{padding:8px 18px}
   .rv.in{opacity:1;transform:none}
   .sp{animation:bst .85s ease-out forwards}
   @keyframes bst{to{transform:translate(var(--dx),var(--dy)) rotate(420deg) scale(.3);opacity:0}}
+}
+
+.campus-gallery{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin-top:24px;
+}
+.campus-gallery img{
+  width:100%;
+  height:175px;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:10px;
+  display:block;
+  border:1px solid var(--line);
+  background:var(--surface);
+  cursor:zoom-in;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.campus-gallery img:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
+}
+@media (max-width:900px){
+  .campus-gallery{grid-template-columns:repeat(2,1fr)}
+}
+
+#imgLightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9998;
+  background:rgba(11,10,31,.92);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#imgLightbox img{
+  max-width:min(95vw,1050px);
+  max-height:88vh;
+  border-radius:12px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
 }
 </style>
 </head>
@@ -157,6 +199,9 @@ nav .btn{padding:8px 18px}
       <span>✦ M.A.B. College of B.Com.,B.B.A. AND B.C.A. </span><span>✦ GYAN TO GAIN</span><span>✦ NITI NIRMAN</span><span>✦ ARTH X</span><span>✦ TECH MANIA</span><span>✦ HERITAGE CRAFT</span><span>✦ GYAN YATRA</span><span>✦ BUDDHI BAL BLITZ</span><span>✦ NON FIRE COOKING</span><span>✦ REEL MAKING</span><span>✦ THE GREAT CHATUR HUNT</span><span>✦ SUR SANGAM</span>
       <span>✦ M.A.B. College of B.Com.,B.B.A. AND B.C.A. </span><span>✦ GYAN TO GAIN</span><span>✦ NITI NIRMAN</span><span>✦ ARTH X</span><span>✦ TECH MANIA</span><span>✦ HERITAGE CRAFT</span><span>✦ GYAN YATRA</span><span>✦ BUDDHI BAL BLITZ</span><span>✦ NON FIRE COOKING</span><span>✦ REEL MAKING</span><span>✦ THE GREAT CHATUR HUNT</span><span>✦ SUR SANGAM</span>
       <span>✦ M.A.B. College of B.Com.,B.B.A. AND B.C.A. </span><span>✦ GYAN TO GAIN</span><span>✦ NITI NIRMAN</span><span>✦ ARTH X</span><span>✦ TECH MANIA</span><span>✦ HERITAGE CRAFT</span><span>✦ GYAN YATRA</span><span>✦ BUDDHI BAL BLITZ</span><span>✦ NON FIRE COOKING</span><span>✦ REEL MAKING</span><span>✦ THE GREAT CHATUR HUNT</span><span>✦ SUR SANGAM</span>
+      <span>✦ M.A.B. College of B.Com.,B.B.A. AND B.C.A. </span><span>✦ GYAN TO GAIN</span><span>✦ NITI NIRMAN</span><span>✦ ARTH X</span><span>✦ TECH MANIA</span><span>✦ HERITAGE CRAFT</span><span>✦ GYAN YATRA</span><span>✦ BUDDHI BAL BLITZ</span><span>✦ NON FIRE COOKING</span><span>✦ REEL MAKING</span><span>✦ THE GREAT CHATUR HUNT</span><span>✦ SUR SANGAM</span>
+      <span>✦ M.A.B. College of B.Com.,B.B.A. AND B.C.A. </span><span>✦ GYAN TO GAIN</span><span>✦ NITI NIRMAN</span><span>✦ ARTH X</span><span>✦ TECH MANIA</span><span>✦ HERITAGE CRAFT</span><span>✦ GYAN YATRA</span><span>✦ BUDDHI BAL BLITZ</span><span>✦ NON FIRE COOKING</span><span>✦ REEL MAKING</span><span>✦ THE GREAT CHATUR HUNT</span><span>✦ SUR SANGAM</span>
+      <span>✦ M.A.B. College of B.Com.,B.B.A. AND B.C.A. </span><span>✦ GYAN TO GAIN</span><span>✦ NITI NIRMAN</span><span>✦ ARTH X</span><span>✦ TECH MANIA</span><span>✦ HERITAGE CRAFT</span><span>✦ GYAN YATRA</span><span>✦ BUDDHI BAL BLITZ</span><span>✦ NON FIRE COOKING</span><span>✦ REEL MAKING</span><span>✦ THE GREAT CHATUR HUNT</span><span>✦ SUR SANGAM</span>
     </div>
   </div>
 </div>
@@ -168,19 +213,24 @@ nav .btn{padding:8px 18px}
 </div>
 
 <section>
-  <div class="host">
-    <div>
-      <h2 class="disp">Hosted by three colleges, one campus</h2>
-      <p class="sub" style="margin-bottom:14px">Managed by Mahajan Anath Balashram, Katargam.</p>
-      <ul>
-        <li>M.A.B. College of Commerce (E.M. &amp; G.M.)</li>
-        <li>M.A.B. College of Computer Applications (B.C.A.)</li>
-        <li>M.A.B. College of Management (B.B.A.)</li>
-      </ul>
-      <p class="hint" style="margin-top:12px">Affiliated to Veer Narmad South Gujarat University, Surat.</p>
-    </div>
+
+  <div class="campus-gallery">
+    <img src="1.jpeg" alt="Award presentation on stage" loading="lazy">
+    <img src="2.jpeg" alt="M.A.B. College students and faculty group photo" loading="lazy">
+    <img src="3.jpeg" alt="Cultural dance performance at Aarohan" loading="lazy">
+    <img src="4.jpeg" alt="Guests and faculty with Saraswati idol" loading="lazy">
+    <img src="5.jpeg" alt="Lamp lighting ceremony" loading="lazy">
+    <img src="6.jpeg" alt="Welcome speech at Mahajan Anath Balashram" loading="lazy">
+    <img src="7.jpeg" alt="Campus courtyard event activities" loading="lazy">
+    <img src="8.jpeg" alt="Prayer and lamp lighting" loading="lazy">
+    <img src="9.jpeg" alt="Winners holding trophies with dignitaries" loading="lazy">
+    <img src="10.jpeg" alt="Faculty group photo on campus" loading="lazy">
   </div>
 </section>
+
+<div id="imgLightbox" aria-hidden="true">
+  <img id="lightboxImg" src="" alt="Preview">
+</div>
 
 <footer>
   आरोहण 3.0 · The Next Chapter of Rise<br>
@@ -284,8 +334,23 @@ nav .btn{padding:8px 18px}
     if(!tk){ tk = true; requestAnimationFrame(upd); }
   },{passive:true});
   upd();
+
+  var lb = document.getElementById('imgLightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.campus-gallery img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.style.display = 'flex';
+    });
+  });
+  lb.addEventListener('click',function(){
+    lb.style.display = 'none';
+    lbImg.src = '';
+  });
 })();
 </script>
+
 <div id="adminLock" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:20px;background:rgba(11,10,31,.92);">
   <form id="adminLoginForm" style="width:100%;max-width:360px;background:#17143a;color:#fff;border:1px solid #34306a;border-radius:16px;padding:24px;">
     <h2 style="margin:0 0 8px;">Admin Login</h2>
